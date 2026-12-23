@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>族譜</title>
+<title>家譜</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/earlyaccess/cwtexyen.css">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -13,10 +13,12 @@
    暗色系、圓滑邊緣，圓角分級（面板20／選單16／按鈕與輸入框12／選單項目10）、
    按鈕與輸入框高44、按鈕字15、大小一致，選單項目間一律同款分隔線區隔 */
 :root{--border:#3a4a6b;--sep:#33425f;--menu-bg:#1c2740;--item-hover:#2a3854;
---r-panel:20px;--r-menu:16px;--r-btn:12px;--r-item:10px;--ctl-h:44px;--gap:8px}
+--r-panel:20px;--r-menu:16px;--r-btn:12px;--r-item:10px;--ctl-h:44px;--gap:8px;
+--font-round:'cwTeXYen',"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
 html,body{height:100%}
-body{margin:0;background:#0e1420;color:#e8ecf4;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-button{font-family:inherit;cursor:pointer}
+body{margin:0;background:#0e1420;color:#e8ecf4;font-family:var(--font-round);display:flex;flex-direction:column;overflow:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
 button:active{transform:translateY(1px)}
 #topbar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:linear-gradient(180deg,#1a2336,#141c2c);border-bottom:1px solid #2a3650;box-shadow:0 4px 18px rgba(0,0,0,.45);z-index:30;flex-wrap:nowrap}
 /* 統計兩行：第一行人數／代數，第二行隱藏／淡化／收合（有才出現），
@@ -44,7 +46,7 @@ button:active{transform:translateY(1px)}
 #stage.dragging{cursor:grabbing}
 #world{position:absolute;left:0;top:0;transform-origin:0 0}
 #lines{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.genLabel{position:absolute;transform:translate(-100%,-50%);color:#f0c66d;font-family:'cwTeXYen',"PingFang TC","Microsoft JhengHei",sans-serif;font-weight:800;font-size:32px;letter-spacing:3px;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.genLabel{position:absolute;transform:translate(-100%,-50%);color:#f0c66d;font-family:var(--font-round);font-weight:800;font-size:32px;letter-spacing:3px;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.7)}
 .card{position:absolute;width:124px;height:168px;border-radius:16px;border:2px solid;padding:9px 6px 8px;display:flex;flex-direction:column;align-items:center;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.65);cursor:pointer;user-select:none;-webkit-user-select:none}
 .card.m{background:linear-gradient(180deg,#d9e9f7,#bcd6ef);border-color:#7fb2dd;color:#17324a}
 .card.f{background:linear-gradient(180deg,#f9e0e9,#f2c6d6);border-color:#e79bb5;color:#4a1f30}
@@ -93,7 +95,7 @@ button:active{transform:translateY(1px)}
 .cropFootRow{display:flex;gap:var(--gap);margin-top:14px;border-top:1px solid var(--sep);padding-top:12px}
 .cropFootRow button{flex:1;border-radius:var(--r-btn);padding:10px 13px;font-size:15px;min-height:var(--ctl-h);border:1px solid var(--border);background:#232f47;color:#e8ecf4}
 .cropFootRow button.save{background:linear-gradient(180deg,#e3b356,#c99334);color:#2a1d05;border-color:#a97c26;font-weight:700}
-.card .nm{font-family:'cwTeXYen',"PingFang TC","Microsoft JhengHei",sans-serif;font-weight:700;line-height:1.15;margin-top:3px;white-space:nowrap;max-width:112px}
+.card .nm{font-family:var(--font-round);font-weight:700;line-height:1.15;margin-top:3px;white-space:nowrap;max-width:112px}
 .card .age{font-size:12.5px;opacity:.85;margin-top:2px;min-height:16px}
 .card .yrs{font-size:12px;font-weight:700;margin-top:auto;letter-spacing:.4px;white-space:nowrap}
 .arrowBtn{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;background:transparent;border:none;padding:0;z-index:5;display:flex;align-items:center;justify-content:center}
@@ -103,7 +105,7 @@ button:active{transform:translateY(1px)}
 .arrowBtn:active .dot{transform:scale(.92)}
 #empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
 #empty .box{background:rgba(24,33,52,.92);border:1px solid var(--border);border-radius:var(--r-panel);padding:28px 26px;text-align:center;max-width:380px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
-#empty h2{margin:0 0 10px;font-family:'cwTeXYen',"PingFang TC",sans-serif;font-size:26px;color:#f0c66d;letter-spacing:2px}
+#empty h2{margin:0 0 10px;font-family:var(--font-round);font-size:26px;color:#f0c66d;letter-spacing:2px}
 #empty p{margin:0 0 18px;color:#c8d2e4;line-height:1.7;font-size:15px}
 #empty button{font-size:15px;padding:10px 26px;border-radius:var(--r-btn);min-height:var(--ctl-h)}
 #hintbar{display:flex;align-items:center;gap:8px;padding:6px 12px;background:#121a2a;border-top:1px solid #2a3650;font-size:12.5px;color:#93a3bd;z-index:30}
@@ -144,7 +146,7 @@ input[type=text],input[type=number],select,textarea{background:#101827;border:1p
 input:focus,select:focus,textarea:focus{outline:2px solid #d9a441;border-color:#d9a441}
 input::placeholder,textarea::placeholder{color:#71809c}
 .dateGrp input::placeholder{font-size:12px}
-#fname{flex:1 1 110px;font-family:'cwTeXYen',"PingFang TC",sans-serif;font-weight:700;font-size:19px}
+#fname{flex:1 1 110px;font-family:var(--font-round);font-weight:700;font-size:19px}
 .seg{display:flex;border:1px solid var(--border);border-radius:var(--r-btn);overflow:hidden;flex:none}
 /* 性別下拉（自訂選單只有男／女兩項，未填時按鈕顯示「性別▾」提示）；
    新增父母／子女為父／母、男／女下拉 */
@@ -184,8 +186,8 @@ input::placeholder,textarea::placeholder{color:#71809c}
 .spouseStatusMenu .chip:hover{background:var(--item-hover)}
 .spouseStatusMenu .chip:has(input:checked){background:#3a2f14;border-color:transparent;color:#f6d488}
 .spouseName{display:flex;align-items:center;gap:5px;background:#101827;border:1px solid var(--border);border-radius:var(--r-btn);padding:6px 8px;font-size:12.5px;color:#93a3bd;line-height:1.25;min-height:var(--ctl-h)}
-.spouseName b{color:#eef2fa;font-size:15.5px;font-family:'cwTeXYen',"PingFang TC",sans-serif;word-break:break-all}
-.spouseSel{width:auto;flex:1 1 auto;min-width:76px;padding:6px 2px 6px 8px;font-size:15px;font-weight:700;min-height:var(--ctl-h);font-family:'cwTeXYen',"PingFang TC",sans-serif;cursor:pointer}
+.spouseName b{color:#eef2fa;font-size:15.5px;font-family:var(--font-round);word-break:break-all}
+.spouseSel{width:auto;flex:1 1 auto;min-width:76px;padding:6px 2px 6px 8px;font-size:15px;font-weight:700;min-height:var(--ctl-h);font-family:var(--font-round);cursor:pointer}
 .dateGrp{display:flex;gap:4px;align-items:center}
 .dateGrp input{text-align:center;padding:9px 2px}
 .dY{width:86px}.dM,.dD{width:52px}
@@ -278,7 +280,7 @@ select{max-width:190px}
 <div id="stage">
   <div id="world"><svg id="lines"></svg><div id="cards"></div></div>
   <div id="empty"><div class="box">
-    <h2>建立族譜</h2>
+    <h2>建立家譜</h2>
     <p>填第一代祖先，或先填自己</p>
     <button class="tbtn gold" id="firstBtn">＋ 填第一位</button>
   </div></div>
@@ -287,7 +289,7 @@ select{max-width:190px}
   </div>
   <button id="undoBtn" disabled>↩ 復原</button>
 </div>
-<div id="hintbar"><span>拖曳平移・雙指縮放・點卡片編輯・綠＋展開／紅−收合</span></div>
+<div id="hintbar"><span>點卡片編輯・連點兩下淡化・綠＋展開／紅−收合</span></div>
 <div id="toast"><span id="toastMsg"></span><button id="toastUndo" style="display:none">復原</button></div>
 <div class="overlay" id="formOverlay"><div class="panel" id="formPanel"></div></div>
 <div class="overlay" id="modalOverlay"><div class="panel" id="modalPanel"></div></div>
@@ -355,7 +357,7 @@ function bloodDescendantsOf(id){var out={},stack=childrenOf(id).map(function(c){
 function sanitizeCollapsedAncestors(){
   var flagged={};
   Object.keys(S.collapsedAncestors||{}).forEach(function(id){
-    if(P(id)&&S.collapsedAncestors[id])flagged[id]=1;});
+    if(P(id)&&S.collapsedAncestors[id])flagged[id]=true;});
   var remove={};
   Object.keys(flagged).forEach(function(a){
     var descIds=Object.keys(bloodDescendantsOf(a));
@@ -399,7 +401,12 @@ function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){
     toast('瀏覽器儲存空間不足，資料可能存不下；請用「備份/還原」的 JSON 備份保存');}}}
 function snapshot(){return JSON.stringify(S);}
 function pushUndo(){undoStack.push(snapshot());if(undoStack.length>30)undoStack.shift();updateUndoBtn();}
-function commit(fn){pushUndo();fn();save();render();}
+function commit(fn){pushUndo();
+  try{fn();}catch(e){
+    /* 真正回滾：以操作前快照還原，部分變更不保留 */
+    S=JSON.parse(undoStack.pop());updateUndoBtn();render();
+    toast('操作失敗，已還原為操作前狀態');return false;}
+  save();render();return true;}
 function doUndo(){if(!undoStack.length)return;S=JSON.parse(undoStack.pop());save();render();updateUndoBtn();toast('已復原');}
 function updateUndoBtn(){document.getElementById('undoBtn').disabled=!undoStack.length;}
 var toastTimer=null;
@@ -424,6 +431,9 @@ function computeVisible(){
       P(cur).spouses.forEach(function(s){if(!D[s.id])stack.push(s.id);});}
   });
   /* 救援：仍是圖上其他可見者家長／配偶的人不遮 */
+  var collapsedChildIds={};
+  groups.forEach(function(g){if(S.collapsedChildren[g.key])
+    g.children.forEach(function(c){collapsedChildIds[c.id]=1;});});
   var changed=true;
   while(changed){changed=false;
     Object.keys(D).forEach(function(id){var p=P(id);if(!p)return;
@@ -432,8 +442,7 @@ function computeVisible(){
       p.spouses.forEach(function(s){var sp=P(s.id);
         if(sp&&!D[s.id]&&!sp.hidden&&sp.parents.length&&sp.parents.indexOf(id)<0){
           /* 配偶在圖上且此人只是其配偶（非其祖先）時救援，除非此人本身是被收合的子女 */
-          var isCollapsedChild=groups.some(function(g){return S.collapsedChildren[g.key]&&g.children.some(function(c){return c.id===id;});});
-          if(!isCollapsedChild)rescued=true;}});
+          if(!collapsedChildIds[id])rescued=true;}});
       if(rescued){delete D[id];changed=true;}
     });}
   /* 祖先收合遮蔽：只遮標記者本人以上的祖先，本人／配偶／子孫不在遮蔽內。
@@ -1843,7 +1852,7 @@ function render(){
   statsEl.classList.toggle('hasHidden',subParts.length>0);
   statsEl.title=subParts.length?'點一下全部展開顯示，找回隱藏／收合的人':'';
   document.getElementById('empty').style.display=total?'none':'flex';
-  /* 空族譜不顯示縮放條；復原鍵只在有可復原步驟時出現（清除後救回用） */
+  /* 空家譜不顯示縮放條；復原鍵只在有可復原步驟時出現（清除後救回用） */
   document.getElementById('zoomCtl').style.display=total?'':'none';
   document.getElementById('undoBtn').style.display=(total||undoStack.length)?'':'none';
   updateUndoBtn();
@@ -1855,7 +1864,8 @@ function applyView(){
    這裡同步左下角滑桿位置 */
 function syncZoomSlider(){
   var slider=document.getElementById('zoomSlider');
-  if(slider&&document.activeElement!==slider)slider.value=Math.round(view.scale*100);}
+  if(slider&&document.activeElement!==slider)
+    slider.value=Math.max(6,Math.min(260,Math.round(view.scale*100)));}
 /* 以畫面中心縮放到指定比例（0.5＝50%） */
 function setZoomScale(ns){
   var stage=document.getElementById('stage');
@@ -1872,7 +1882,7 @@ function fitView(){
   view.y=Math.max(8,(usableH-b.h*scale)/2)-b.y*scale;
   applyView();}
 function zoomAt(cx,cy,factor){
-  var ns=Math.min(2.6,Math.max(.06,view.scale*factor));
+  var ns=Math.min(2.6,Math.max(Math.min(.06,view.scale),view.scale*factor));
   var k=ns/view.scale;
   view.x=cx-(cx-view.x)*k;view.y=cy-(cy-view.y)*k;view.scale=ns;applyView();}
 /* ============ 表單 ============ */
@@ -2053,7 +2063,7 @@ function closeCrop(apply){
   document.getElementById('cropCancelBtn').onclick=function(){closeCrop(false);};
   document.addEventListener('keydown',function(e){
     if(!cropCtx)return;
-    if(e.key==='Escape')closeCrop(false);
+    if(e.key==='Escape'){e.stopImmediatePropagation();closeCrop(false);}
     else if(e.key==='Enter'&&!(e.target&&e.target.tagName==='BUTTON'))closeCrop(true);});
   /* 旋轉螢幕／視窗縮放：保持裁切中心與範圍，只換框大小 */
   window.addEventListener('resize',function(){
@@ -2454,6 +2464,31 @@ function relationDateError(personId,birth,death,deceased){
       if(d&&formCtx.gender==='m'&&new Date(d.getTime()+300*86400000)<kb)return '身故十個月後子女「'+kids[j].name+'」才出生，請確認日期';}
   }
   return null;}
+/* 新增家長／子女時的親屬日期檢查：家長生日須早於子女、
+   母親身故不早於子女出生、父親身故後十個月內出生（與編輯檢查同規則） */
+function newRelationDateError(cfg,birth,death,deceased){
+  var base=P(cfg.baseId);if(!base)return null;
+  var gender=cfg.mode==='parent'?(formCtx.relSel==='母'?'f':'m')
+    :(formCtx.relSel==='女'?'f':'m');
+  var nb=dateObj(birth),nd=deceased?dateObj(death):null;
+  var bb=dateObj(base.birth),bd=base.deceased?dateObj(base.death):null;
+  if(cfg.mode==='parent'){
+    if(nb&&bb&&nb>=bb)return '家長的生日不應晚於子女「'+base.name+'」';
+    if(nd&&bb&&gender==='f'&&nd<bb)return '母親身故日期早於子女「'+base.name+'」出生，請確認';
+    if(nd&&bb&&gender==='m'&&new Date(nd.getTime()+300*86400000)<bb)
+      return '父親身故十個月後子女「'+base.name+'」才出生，請確認日期';
+  }else{
+    var parents=[base];
+    var otherId=(document.getElementById('otherParent')||{}).value;
+    if(otherId&&P(otherId))parents.push(P(otherId));
+    for(var i=0;i<parents.length;i++){var par=parents[i];
+      var pb=dateObj(par.birth),pd=par.deceased?dateObj(par.death):null;
+      if(nb&&pb&&pb>=nb)return '家長「'+par.name+'」的生日不應晚於子女';
+      if(nb&&pd&&par.gender==='f'&&pd<nb)return '母親「'+par.name+'」身故日期早於子女出生，請確認';
+      if(nb&&pd&&par.gender==='m'&&new Date(pd.getTime()+300*86400000)<nb)
+        return '父親「'+par.name+'」身故十個月後才出生，請確認日期';}
+  }
+  return null;}
 function saveForm(){
   var cfg=formCtx.cfg,p=cfg.person;
   var name=document.getElementById('fname').value.trim();
@@ -2481,11 +2516,14 @@ function saveForm(){
   if(cfg.mode==='edit'){
     var rerr=relationDateError(p.id,birth,death,deceased);
     if(rerr){formError(rerr);return;}}
+  if(cfg.mode==='parent'||cfg.mode==='child'){
+    var nerr=newRelationDateError(cfg,birth,death,deceased);
+    if(nerr){formError(nerr);return;}}
   var gender=cfg.mode==='parent'?(formCtx.relSel==='母'?'f':'m')
     :cfg.mode==='child'?(formCtx.relSel==='女'?'f':'m'):formCtx.gender;
   var note=document.getElementById('fnote').value.trim();
   var vis=formCtx.visState;
-  commit(function(){
+  var committed=commit(function(){
     if(cfg.mode==='edit'){
       var wasFaded=p.faded;
       p.name=name;p.gender=gender;p.birth=birth;p.death=death;p.deceased=deceased;p.note=note;
@@ -2539,6 +2577,7 @@ function saveForm(){
     }
   });
   closeForm();
+  if(!committed)return;
   if(cfg.mode!=='edit'){toast('已新增「'+name+'」',true);
     var po=layoutCache&&layoutCache.pos[p.id];
     if(po){var stage=document.getElementById('stage');
@@ -2550,6 +2589,14 @@ function saveForm(){
         applyView();}}}
 }
 function deletePerson(id){
+  /* 收合中的家庭若刪掉一位家長，收合狀態轉到剩下的家長那組，
+     子女不會突然全部展開；整組家長都沒了才清掉標記 */
+  Object.keys(S.collapsedChildren).forEach(function(key){
+    var parts=key.split('|');
+    if(parts.indexOf(id)<0)return;
+    delete S.collapsedChildren[key];
+    var rest=parts.filter(function(x){return x!==id&&P(x);});
+    if(rest.length)S.collapsedChildren[rest.sort().join('|')]=true;});
   delete S.people[id];
   allPeople().forEach(function(p){
     p.parents=p.parents.filter(function(x){return x!==id;});
@@ -2653,7 +2700,7 @@ function toggleFadePerson(id){
     if(Object.keys(pointers).length===2&&pinchStart){
       var pts=Object.values(pointers);
       var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
-      var ns=Math.min(2.6,Math.max(.06,pinchStart.scale*d/pinchStart.d));
+      var ns=Math.min(2.6,Math.max(Math.min(.06,pinchStart.scale),pinchStart.scale*d/pinchStart.d));
       var k=ns/pinchStart.scale;
       var cx=pinchStart.cx-rect.left,cy=pinchStart.cy-rect.top;
       view.x=cx-(cx-pinchStart.vx)*k;view.y=cy-(cy-pinchStart.vy)*k;view.scale=ns;
@@ -2698,7 +2745,8 @@ function toggleFadePerson(id){
       else stage._lastBgTap=now;}
   }
   stage.addEventListener('pointerup',endPointer);
-  stage.addEventListener('pointercancel',function(e){delete pointers[e.pointerId];moved=true;});
+  stage.addEventListener('pointercancel',function(e){delete pointers[e.pointerId];moved=true;
+    if(!Object.keys(pointers).length){panStart=null;pinchStart=null;stage.classList.remove('dragging');}});
   stage.addEventListener('wheel',function(e){
     if(e.target.closest&&e.target.closest('#zoomCtl'))return;
     e.preventDefault();
@@ -2756,7 +2804,7 @@ function showModal(title,bodyHTML,buttons){
 /* 下載狀態面板（PNG／JSON 共用）：點擊立即在下方顯示「產生中」，
    完成／失敗再換成結果面板，不要讓使用者以為沒反應 */
 function showBusyModal(title,msg,msgId){
-  showModal(title,'<div class="busySpin"></div><div id="'+msgId+'" style="text-align:center">'+esc(msg)+'</div>',[]);}
+  showModal(title,'<div class="busySpin"></div><div id="'+msgId+'" style="text-align:center">'+esc(msg)+'</div>',[{label:'關閉'}]);}
 /* 等畫面先畫出「產生中」再開始耗時工作 */
 async function waitPaint(){
   await new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r);});});
@@ -2767,12 +2815,12 @@ function fileSizeText(size){
 function downloadBlobUrl(url,filename){
   var a=document.createElement('a');a.href=url;a.download=filename;a.rel='noopener';
   document.body.appendChild(a);a.click();a.remove();}
-/* PNG／JSON 下載檔名統一：族譜＋月＋日＋時＋分，
-   如「族譜1223_0756.png」／「族譜1223_0756.json」（月日時分各補零兩位）。 */
+/* PNG／JSON 下載檔名統一：家譜＋月＋日＋時＋分，
+   如「家譜1223_0756.png」／「家譜1223_0756.json」（月日時分各補零兩位）。 */
 function exportFilename(ext){
   var d=new Date();
   function p(n){return (n<10?'0':'')+n;}
-  return '族譜'+p(d.getMonth()+1)+p(d.getDate())
+  return '家譜'+p(d.getMonth()+1)+p(d.getDate())
     +'_'+p(d.getHours())+p(d.getMinutes())+'.'+ext;}
 /* ============ PNG 匯出（與畫面共用連線規劃） ============ */
 function roundRect(ctx,x,y,w,h,r){ctx.beginPath();
@@ -2839,7 +2887,7 @@ async function renderToCanvas(maxScale){
   L.badges.forEach(function(bd){ctx.globalAlpha=bd.opacity;
     ctx.fillStyle=bd.bg;ctx.beginPath();ctx.arc(bd.x,bd.y,bd.r,0,7);ctx.fill();
     ctx.strokeStyle='#101827';ctx.lineWidth=2;ctx.stroke();
-    if(bd.text){ctx.fillStyle=bd.fg;ctx.font='700 11px sans-serif';
+    if(bd.text){ctx.fillStyle=bd.fg;ctx.font='700 11px cwTeXYen,"PingFang TC","Microsoft JhengHei",sans-serif';
       ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(bd.text,bd.x,bd.y+0.5);}
     ctx.globalAlpha=1;});
   ctx.fillStyle='#f0c66d';ctx.font='800 32px cwTeXYen,"PingFang TC",sans-serif';try{ctx.letterSpacing='3px';}catch(e){}
@@ -2878,9 +2926,9 @@ async function renderToCanvas(maxScale){
     ctx.font='700 '+nameFontSize(p.name)+'px cwTeXYen,"PingFang TC",sans-serif';
     ctx.textBaseline='middle';
     ctx.fillText(p.name||'（未命名）',ax,po.y+88,112);
-    ctx.globalAlpha=(p.faded?.4:1)*.78;ctx.font='12.5px sans-serif';
+    ctx.globalAlpha=(p.faded?.4:1)*.78;ctx.font='12.5px cwTeXYen,"PingFang TC","Microsoft JhengHei",sans-serif';
     ctx.fillText(ageText(p),ax,po.y+112);
-    ctx.globalAlpha=p.faded?.4:1;ctx.font='700 11.5px sans-serif';
+    ctx.globalAlpha=p.faded?.4:1;ctx.font='700 11.5px cwTeXYen,"PingFang TC","Microsoft JhengHei",sans-serif';
     ctx.fillText(yearsText(p),ax,po.y+CARD_H-16);
     ctx.restore();
     roundRect(ctx,po.x,po.y,CARD_W,CARD_H,16);
@@ -2923,7 +2971,7 @@ async function exportPNG(){
   if(!allPeople().length){toast('還沒有資料，先填第一位');return;}
   if(pngBusy){toast('PNG 產生中，請稍等');return;}
   pngBusy=true;
-  showBusyModal('PNG 產生中','正在產生整棵族譜圖片，人多時需要幾秒鐘…','pngBusyMsg');
+  showBusyModal('PNG 產生中','正在產生整棵家譜圖片，人多時需要幾秒鐘…','pngBusyMsg');
   await waitPaint();
   var filename=exportFilename('png');
   var blob=null,canvas=null;
@@ -2960,14 +3008,14 @@ async function exportPNG(){
   try{file=new File([blob],filename,{type:'image/png'});}catch(e){}
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
     buttons.push({label:'分享／儲存',keep:true,fn:function(){
-      navigator.share({files:[file],title:'族譜'}).catch(function(err){
+      navigator.share({files:[file],title:'家譜'}).catch(function(err){
         if(!err||err.name!=='AbortError')
           toast('分享沒成功，請點「下載 PNG」或長按圖片儲存');});}});}
   buttons.push({label:'下載 PNG',primary:true,keep:true,fn:function(){
     downloadBlobUrl(url,filename);
     toast('已開始下載 PNG；若沒出現，長按上方圖片儲存');}});
   showModal('PNG 已產生',
-    '<img class="pngPreview" src="'+url+'" alt="族譜 PNG 預覽">'
+    '<img class="pngPreview" src="'+url+'" alt="家譜 PNG 預覽">'
     +'<div class="dlMeta">檔名 '+filename+'・圖片尺寸 '+canvas.width+' × '+canvas.height+'・大小 '+sizeText
     +'\n已嘗試自動下載。若下載沒出現，點下方「下載 PNG」，或長按上方圖片選「儲存圖片」。</div>',
     buttons);}
@@ -2977,7 +3025,7 @@ function applyImportedState(st,sourceLabel){
   function doApply(){commit(function(){S=st;});fitView();
     toast('已從'+sourceLabel+'還原 '+count+' 人',true);}
   if(allPeople().length){
-    showModal('匯入還原','檔案裡有 '+count+' 人。匯入後會取代目前的族譜（可用「復原」救回）。確定匯入嗎？',
+    showModal('匯入還原','檔案裡有 '+count+' 人。匯入後會取代目前的家譜（可用「復原」救回）。確定匯入嗎？',
       [{label:'取消'},{label:'確定匯入',primary:true,fn:doApply}]);
   }else doApply();}
 /* ============ 更多選單 ============ */
@@ -2996,6 +3044,7 @@ function showAllConfirm(){
       fitView();toast('已全部展開顯示',true);}}]);}
 var jsonBusy=false,jsonDownloadUrl='';
 async function exportJSON(){
+  if(!allPeople().length){toast('還沒有資料，先填第一位');return;}
   if(jsonBusy){toast('JSON 產生中，請稍等');return;}
   jsonBusy=true;
   /* 跟 PNG 一樣：點擊立即在下方顯示產生中，完成／失敗都有狀態面板 */
@@ -3027,7 +3076,7 @@ async function exportJSON(){
   try{file=new File([blob],filename,{type:'application/json'});}catch(e){}
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
     buttons.push({label:'分享／儲存',keep:true,fn:function(){
-      navigator.share({files:[file],title:'族譜備份'}).catch(function(err){
+      navigator.share({files:[file],title:'家譜備份'}).catch(function(err){
         if(!err||err.name!=='AbortError')
           toast('分享沒成功，請點「下載 JSON」再試一次');});}});}
   buttons.push({label:'下載 JSON',primary:true,keep:true,fn:function(){
@@ -3053,9 +3102,12 @@ async function gzipBase64Url(text){
   if(typeof CompressionStream==='undefined')throw new Error('no-compression');
   var cs=new CompressionStream('gzip');
   var writer=cs.writable.getWriter();
-  writer.write(new TextEncoder().encode(text));
-  writer.close();
-  var buf=await new Response(cs.readable).arrayBuffer();
+  /* 先開始讀取再寫入：等寫入完成才讀會互相等待卡住（實測） */
+  var readPromise=new Response(cs.readable).arrayBuffer();
+  writer.write(new TextEncoder().encode(text)).catch(function(){});
+  writer.close().catch(function(){});
+  var buf=await Promise.race([readPromise,
+    new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},20000);})]);
   return base64UrlEncode(new Uint8Array(buf));}
 function manualUploadFallback(jsonText,win,reason){
   var filename=exportFilename('json');
@@ -3075,45 +3127,55 @@ function manualUploadFallback(jsonText,win,reason){
     +'\n請在上傳頁選剛下載的 JSON 檔案，上傳給站長。</div>',
     buttons);}
 async function oneClickUpload(){
-  if(uploadBusy){toast('正在打包族譜，請稍等');return;}
+  if(uploadBusy){toast('正在打包家譜，請稍等');return;}
   if(!allPeople().length){
-    showModal('還沒有資料','族譜還是空的，請先填資料，再點「上傳族譜檔案」傳給站長。',
+    showModal('還沒有資料','家譜還是空的，請先填資料，再點「上傳家譜檔案」傳給站長。',
       [{label:'知道了',primary:true}]);
     return;}
   uploadBusy=true;
   /* 先在點擊當下開新分頁，避免壓縮完才開被瀏覽器擋下；打包好再導向 */
   var win=null;
   try{win=window.open('about:blank','_blank');}catch(e){}
-  if(win){try{win.opener=null;}catch(e){}}
-  showBusyModal('正在打包族譜','正在把族譜打包傳給站長，請稍等…','uploadBusyMsg');
+  if(win){try{win.opener=null;
+    win.document.write('<meta charset="utf-8"><title>正在打包家譜</title>'
+      +'<body style="background:#0e1420;color:#e8ecf4;font-family:cwTeXYen,sans-serif;'
+      +'display:flex;align-items:center;justify-content:center;height:100vh;margin:0">'
+      +'<p>正在打包家譜，請稍等…</p></body>');
+    win.document.close();}catch(e){}}
+  showBusyModal('正在打包家譜','正在把家譜打包傳給站長，請稍等…','uploadBusyMsg');
   var jsonText=JSON.stringify(S,null,2);
   try{
     var encoded=await gzipBase64Url(jsonText);
     var url=UPLOAD_URL+'#auto='+encoded;
     if(url.length>60000){
       manualUploadFallback(jsonText,win,
-        '族譜資料太大（頭像較多），一鍵傳送的網址太長，改用手動上傳。');
+        '家譜資料太大（頭像較多），一鍵傳送的網址太長，改用手動上傳。');
     }else if(win&&!win.closed){
       win.location.replace(url);
       closeModal();
-      toast('已開啟上傳頁，族譜會自動帶過去');
+      toast('已開啟上傳頁，家譜會自動帶過去');
     }else{
-      showModal('族譜已打包好','點下方「開啟上傳頁」，族譜會自動帶過去傳給站長。',
+      showModal('家譜已打包好','點下方「開啟上傳頁」，家譜會自動帶過去傳給站長。',
         [{label:'關閉'},
          {label:'開啟上傳頁',primary:true,keep:true,
           fn:function(){window.open(url,'_blank','noopener');}}]);
     }
   }catch(e){
-    manualUploadFallback(jsonText,win,'這台裝置無法一鍵打包族譜，改用手動上傳。');
+    manualUploadFallback(jsonText,win,'這台裝置無法一鍵打包家譜，改用手動上傳。');
   }
   uploadBusy=false;}
 async function importJSONFile(file){
   try{
+    if(file.size>50*1024*1024)throw new Error('too-big');
     var data=JSON.parse(await file.text());
     var st=normalizeState(data);
-    if(!st)throw new Error('格式不符');
+    if(!st)throw new Error('bad-format');
     applyImportedState(st,'JSON');
-  }catch(e){showModal('匯入失敗','讀不懂這個 JSON 檔案：'+e.message,[{label:'知道了'}]);}}
+  }catch(e){
+    showModal('匯入失敗',e&&e.message==='too-big'
+      ?'這個檔案太大了（超過 50 MB），不像是家譜 JSON 備份檔。'
+      :'讀不懂這個檔案，請確認選的是「儲存 JSON 備份」產生的 .json 檔。',
+      [{label:'知道了'}]);}}
 function normalizeState(data){
   if(!data||typeof data!=='object')return null;
   var people=null;
@@ -3121,33 +3183,69 @@ function normalizeState(data){
   else if(Array.isArray(data.people)){people={};data.people.forEach(function(p){if(p&&p.id)people[p.id]=p;});}
   else if(Array.isArray(data)){people={};data.forEach(function(p){if(p&&p.id)people[p.id]=p;});}
   if(!people||!Object.keys(people).length)return null;
+  /* 日期清洗：只留數字、月 1–12、日 1–31（補零），不合法的欄位清空，
+     避免手改過的備份檔讓年齡／年份顯示算錯 */
+  function cleanDate(d){
+    function num(v,max){var s=String(v==null?'':v).replace(/\D/g,'');
+      if(!s)return '';var n=parseInt(s,10);
+      return (n>=1&&n<=max)?(max===9999?String(n):(n<10?'0':'')+n):'';}
+    d=d&&typeof d==='object'?d:{};
+    return {y:num(d.y,9999),m:num(d.m,12),d:num(d.d,31)};}
   var st=emptyState();var maxSeq=1;
   Object.keys(people).forEach(function(id){var p=people[id];
-    if(!p||typeof p!=='object'||!(p.name||p.姓名))return;
+    if(!p||typeof p!=='object')return;
+    var name=String(p.name||p.姓名||'').trim();
+    if(!name)return;
     var num=parseInt(String(id).replace(/\D/g,''),10);
     if(!isNaN(num))maxSeq=Math.max(maxSeq,num+1);
     st.people[id]={
-      id:id,name:String(p.name||p.姓名||''),
+      id:id,name:name,
       gender:p.gender==='m'||p.gender==='男'?'m':p.gender==='f'||p.gender==='女'?'f':'',
-      birth:{y:String((p.birth&&p.birth.y)||''),m:String((p.birth&&p.birth.m)||''),d:String((p.birth&&p.birth.d)||'')},
-      death:{y:String((p.death&&p.death.y)||''),m:String((p.death&&p.death.m)||''),d:String((p.death&&p.death.d)||'')},
+      birth:cleanDate(p.birth),death:cleanDate(p.death),
       deceased:!!p.deceased,note:String(p.note||''),
       photo:(typeof p.photo==='string'&&
-        /^data:image\/(jpeg|png|webp);base64,/.test(p.photo)&&
+        /^data:image\/(jpeg|png|webp|gif);base64,/.test(p.photo)&&
         p.photo.length<1500000)?p.photo:'',
       hidden:!!p.hidden,faded:!!p.faded&&!p.hidden,
-      parents:Array.isArray(p.parents)?p.parents.filter(function(x){return people[x];}).slice(0,2):[],
-      spouses:Array.isArray(p.spouses)?p.spouses.filter(function(s){return s&&people[s.id];})
-        .map(function(s){return{id:s.id,status:['married','divorced','ming'].indexOf(s.status)>=0?s.status:'married'};}):[],
+      parents:Array.isArray(p.parents)?p.parents.slice(0,4):[],
+      spouses:Array.isArray(p.spouses)?p.spouses:[],
       divorceFadeAck:!!p.divorceFadeAck};});
   if(!Object.keys(st.people).length)return null;
-  st.seq=Math.max(data.seq||1,maxSeq);
-  st.collapsedChildren=data.collapsedChildren||{};
-  st.collapsedAncestors=data.collapsedAncestors||{};
+  /* 關係清洗：只留還存在的人、去重、不能是自己；
+     配偶關係補齊雙向（舊檔或手改檔可能只寫一邊） */
+  Object.keys(st.people).forEach(function(id){var p=st.people[id];
+    var seenP={};
+    p.parents=p.parents.filter(function(x){
+      if(x===id||!st.people[x]||seenP[x])return false;seenP[x]=1;return true;}).slice(0,2);
+    var seenS={};
+    p.spouses=p.spouses.filter(function(s){
+      if(!s||s.id===id||!st.people[s.id]||seenS[s.id])return false;
+      seenS[s.id]=1;return true;})
+      .map(function(s){return{id:s.id,
+        status:['married','divorced','ming'].indexOf(s.status)>=0?s.status:'married'};});});
+  Object.keys(st.people).forEach(function(id){
+    st.people[id].spouses.forEach(function(s){
+      var other=st.people[s.id];
+      if(!other.spouses.some(function(x){return x.id===id;}))
+        other.spouses.push({id:id,status:s.status});});});
+  var seqNum=parseInt(data.seq,10);
+  st.seq=Math.max(isNaN(seqNum)?1:seqNum,maxSeq);
+  /* 收合標記清洗：只留格式正確、指向還存在的人的標記，
+     壞掉的標記（字串／陣列）直接丟棄，不讓之後操作出錯 */
+  function cleanMap(m,validKey){
+    var out={};
+    if(m&&typeof m==='object'&&!Array.isArray(m))
+      Object.keys(m).forEach(function(k){if(m[k]&&validKey(k))out[k]=true;});
+    return out;}
+  st.collapsedChildren=cleanMap(data.collapsedChildren,function(k){
+    return k.split('|').every(function(x){return !!st.people[x];});});
+  st.collapsedAncestors=cleanMap(data.collapsedAncestors,function(k){
+    return !!st.people[k];});
   var savedS=S;S=st;try{autoDivorceFade();sanitizeCollapsedAncestors();}finally{S=savedS;}
   return st;}
 function clearLocalData(){
-  showModal('清除本機資料','會清除這台裝置瀏覽器裡保存的族譜（本次開啟期間可用「復原」救回）。確定清除嗎？',
+  if(!allPeople().length){toast('還沒有資料，不用清除');return;}
+  showModal('清除本機資料','會清除這台裝置瀏覽器裡保存的家譜（本次開啟期間可用「復原」救回）。確定清除嗎？',
     [{label:'取消'},{label:'確定清除',danger:true,fn:function(){
       pushUndo();S=emptyState();
       try{localStorage.removeItem(LS_KEY);}catch(e){}
@@ -3157,15 +3255,15 @@ function clearLocalData(){
   var menu=document.getElementById('menu');
   /* 備份/還原選單：PNG／JSON 備份＋匯入還原，每項一行小字說明用途 */
   var dlItems=[
-    {label:'儲存 PNG 圖片',desc:'整棵族譜圖片，方便傳給家人',fn:exportPNG},
+    {label:'儲存 PNG 圖片',desc:'整棵家譜圖片，方便傳給家人',fn:exportPNG},
     {label:'儲存 JSON 備份',desc:'完整備份，換手機／電腦還原',fn:exportJSON},
-    {label:'讀取 JSON 備份',desc:'選備份檔，還原整棵族譜',fn:function(){pickFile('.json,application/json');}}
+    {label:'讀取 JSON 備份',desc:'選備份檔，還原整棵家譜',fn:function(){pickFile('.json,application/json');}}
   ];
   /* 更多選單：其餘功能 */
   var moreItems=[
     {label:'全部展開顯示',desc:'收合／隱藏／淡化一次全部顯示',cls:'goldItem',fn:showAllConfirm},
-    {label:'上傳族譜檔案',desc:'一鍵把族譜傳給站長',fn:oneClickUpload},
-    {label:'清除本機資料',desc:'刪除這台裝置保存的族譜',cls:'danger',fn:clearLocalData}
+    {label:'上傳家譜檔案',desc:'一鍵把家譜傳給站長',fn:oneClickUpload},
+    {label:'清除本機資料',desc:'刪除這台裝置保存的家譜',cls:'danger',fn:clearLocalData}
   ];
   /* 所有選單同一規格：項目之間一律插入同款分隔線，不再有的有、有的沒有 */
   function buildMenu(el,items){
@@ -3207,7 +3305,7 @@ function clearLocalData(){
 
 /* ============ 啟動：還原自己瀏覽器保存的資料 ============ */
 /* 統一單一版本：網頁本身不內嵌任何人的資料，
-   每位使用者輸入的族譜只存在自己瀏覽器的 localStorage。 */
+   每位使用者輸入的家譜只存在自己瀏覽器的 localStorage。 */
 (function init(){
   try{var raw=localStorage.getItem(LS_KEY);
     if(raw){var loaded=normalizeState(JSON.parse(raw));if(loaded)S=loaded;}}catch(e){}
