@@ -33,8 +33,8 @@ button:active{transform:translateY(1px)}
 .dropdown{right:12px;width:min(280px,calc(100vw - 24px));max-height:calc(100dvh - 84px);overflow-y:auto;z-index:60}
 .dropdown.open,.genderMenu.open,.spouseStatusMenu.open{display:block}
 /* 選單項目統一：同高、同內距、同字級，項目之間一律同款分隔線 */
-.dropdown button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:100%;text-align:left;background:none;border:none;color:#e8ecf4;font-size:15px;font-weight:700;padding:10px 12px;border-radius:var(--r-item);min-height:var(--ctl-h);gap:1px}
-.dropdown button:hover{background:var(--item-hover)}
+.dropdown button,.dropdown a{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:100%;text-align:left;background:none;border:none;color:#e8ecf4;font-size:15px;font-weight:700;padding:10px 12px;border-radius:var(--r-item);min-height:var(--ctl-h);gap:1px;text-decoration:none;box-sizing:border-box;font-family:inherit;cursor:pointer}
+.dropdown button:hover,.dropdown a:hover{background:var(--item-hover)}
 .dropdown button.goldItem{background:linear-gradient(180deg,#e3b356,#c99334);color:#2a1d05}
 .sep{height:1px;background:var(--sep);margin:5px 4px}
 .dropdown button.danger{color:#ff9d9d}
@@ -3094,6 +3094,8 @@ function clearLocalData(){
   /* 更多選單：其餘功能 */
   var moreItems=[
     {label:'全部展開顯示',desc:'收合／隱藏／淡化一次全部顯示',cls:'goldItem',fn:showAllConfirm},
+    {label:'上傳族譜檔案',desc:'填完儲存 JSON 後上傳給站長',
+     href:'https://muse.ai/s/zu-pu-shang-chuan-guan-li-rxv6xdxuxvrxtxfxdj/5izXYnZRyBBORh07imrhW9UO1CgsGq1y2_yJ2noTA18'},
     {label:'清除本機資料',desc:'刪除這台裝置保存的族譜',cls:'danger',fn:clearLocalData}
   ];
   /* 所有選單同一規格：項目之間一律插入同款分隔線，不再有的有、有的沒有 */
@@ -3101,11 +3103,13 @@ function clearLocalData(){
     el.innerHTML='';
     items.forEach(function(it,idx){
       if(idx>0){var d=document.createElement('div');d.className='sep';el.appendChild(d);}
-      var b=document.createElement('button');
+      /* 有 href 的項目用連結呈現（新分頁開啟），樣式與按鈕項目完全同款 */
+      var b=document.createElement(it.href?'a':'button');
+      if(it.href){b.href=it.href;b.target='_blank';b.rel='noopener noreferrer';}
       var lab=document.createElement('span');lab.textContent=it.label;b.appendChild(lab);
       if(it.desc){var ds=document.createElement('span');ds.className='miDesc';ds.textContent=it.desc;b.appendChild(ds);}
       if(it.cls)b.className=it.cls;
-      b.onclick=function(){closeMenus();it.fn();};
+      b.onclick=function(){closeMenus();if(it.fn)it.fn();};
       el.appendChild(b);});}
   buildMenu(dlMenu,dlItems);
   buildMenu(menu,moreItems);
