@@ -3037,6 +3037,76 @@ async function exportJSON(){
     '<div class="dlMeta" style="margin-top:0">檔名 '+filename+'・共 '+peopleCount+' 人・頭像 '+photoCount+' 張・大小 '+fileSizeText(blob.size)
     +'\n已嘗試自動下載。若下載沒出現，點下方「下載 JSON」再試一次。</div>',
     buttons);}
+/* ============ 一鍵上傳給站長 ============
+   把 JSON 備份（與「儲存 JSON 備份」相同內容，含頭像）gzip 壓縮＋
+   base64url 編碼，放在上傳頁網址的 #auto= 後面開啟新分頁，
+   網友不用自己存檔再選檔。網址太長（頭像很多）或壓縮失敗時，
+   改走手動：自動下載 JSON 並開啟上傳頁（無 hash）選檔上傳。 */
+var UPLOAD_URL='https://muse.ai/s/zu-pu-shang-chuan-guan-li-rxv6xdxuxvrxtxfxdj/5izXYnZRyBBORh07imrhW9UO1CgsGq1y2_yJ2noTA18';
+var uploadBusy=false;
+function base64UrlEncode(bytes){
+  var bin='',CHUNK=0x8000;
+  for(var i=0;i<bytes.length;i+=CHUNK)
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CHUNK));
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+async function gzipBase64Url(text){
+  if(typeof CompressionStream==='undefined')throw new Error('no-compression');
+  var cs=new CompressionStream('gzip');
+  var writer=cs.writable.getWriter();
+  writer.write(new TextEncoder().encode(text));
+  writer.close();
+  var buf=await new Response(cs.readable).arrayBuffer();
+  return base64UrlEncode(new Uint8Array(buf));}
+function manualUploadFallback(jsonText,win,reason){
+  var filename=exportFilename('json');
+  var blob=new Blob([jsonText],{type:'application/json'});
+  if(jsonDownloadUrl)URL.revokeObjectURL(jsonDownloadUrl);
+  jsonDownloadUrl=URL.createObjectURL(blob);
+  try{downloadBlobUrl(jsonDownloadUrl,filename);}catch(e){}
+  var opened=false;
+  if(win&&!win.closed){try{win.location.replace(UPLOAD_URL);opened=true;}catch(e){}}
+  var buttons=[{label:'關閉'},
+    {label:'下載 JSON',keep:true,fn:function(){downloadBlobUrl(jsonDownloadUrl,filename);}}];
+  if(!opened)buttons.push({label:'開啟上傳頁',primary:true,keep:true,
+    fn:function(){window.open(UPLOAD_URL,'_blank','noopener');}});
+  showModal('改用手動上傳',
+    '<div class="dlMeta" style="margin-top:0">'+reason
+    +'\n已自動下載 JSON（'+filename+'）'+(opened?'，並開啟上傳頁':'')+'。'
+    +'\n請在上傳頁選剛下載的 JSON 檔案，上傳給站長。</div>',
+    buttons);}
+async function oneClickUpload(){
+  if(uploadBusy){toast('正在打包族譜，請稍等');return;}
+  if(!allPeople().length){
+    showModal('還沒有資料','族譜還是空的，請先填資料，再點「上傳族譜檔案」傳給站長。',
+      [{label:'知道了',primary:true}]);
+    return;}
+  uploadBusy=true;
+  /* 先在點擊當下開新分頁，避免壓縮完才開被瀏覽器擋下；打包好再導向 */
+  var win=null;
+  try{win=window.open('about:blank','_blank');}catch(e){}
+  if(win){try{win.opener=null;}catch(e){}}
+  showBusyModal('正在打包族譜','正在把族譜打包傳給站長，請稍等…','uploadBusyMsg');
+  var jsonText=JSON.stringify(S,null,2);
+  try{
+    var encoded=await gzipBase64Url(jsonText);
+    var url=UPLOAD_URL+'#auto='+encoded;
+    if(url.length>60000){
+      manualUploadFallback(jsonText,win,
+        '族譜資料太大（頭像較多），一鍵傳送的網址太長，改用手動上傳。');
+    }else if(win&&!win.closed){
+      win.location.replace(url);
+      closeModal();
+      toast('已開啟上傳頁，族譜會自動帶過去');
+    }else{
+      showModal('族譜已打包好','點下方「開啟上傳頁」，族譜會自動帶過去傳給站長。',
+        [{label:'關閉'},
+         {label:'開啟上傳頁',primary:true,keep:true,
+          fn:function(){window.open(url,'_blank','noopener');}}]);
+    }
+  }catch(e){
+    manualUploadFallback(jsonText,win,'這台裝置無法一鍵打包族譜，改用手動上傳。');
+  }
+  uploadBusy=false;}
 async function importJSONFile(file){
   try{
     var data=JSON.parse(await file.text());
@@ -3094,8 +3164,7 @@ function clearLocalData(){
   /* 更多選單：其餘功能 */
   var moreItems=[
     {label:'全部展開顯示',desc:'收合／隱藏／淡化一次全部顯示',cls:'goldItem',fn:showAllConfirm},
-    {label:'上傳族譜檔案',desc:'填完儲存 JSON 後上傳給站長',
-     href:'https://muse.ai/s/zu-pu-shang-chuan-guan-li-rxv6xdxuxvrxtxfxdj/5izXYnZRyBBORh07imrhW9UO1CgsGq1y2_yJ2noTA18'},
+    {label:'上傳族譜檔案',desc:'一鍵把族譜傳給站長',fn:oneClickUpload},
     {label:'清除本機資料',desc:'刪除這台裝置保存的族譜',cls:'danger',fn:clearLocalData}
   ];
   /* 所有選單同一規格：項目之間一律插入同款分隔線，不再有的有、有的沒有 */
@@ -3149,7 +3218,8 @@ function clearLocalData(){
 /* 測試／除錯用 */
 window.__FT={state:function(){return S;},view:function(){return view;},
   load:function(data){var st=normalizeState(data);if(st){S=st;save();render();fitView();}return !!st;},
-  layout:function(){return layoutCache;}};
+  layout:function(){return layoutCache;},
+  encodeUpload:function(){return gzipBase64Url(JSON.stringify(S,null,2));}};
 </script>
 </body>
 </html>
