@@ -47,7 +47,7 @@ button:active{transform:translateY(1px)}
 #world{position:absolute;left:0;top:0;transform-origin:0 0}
 #lines{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .genLabel{position:absolute;transform:translate(-100%,-50%);color:#f0c66d;font-family:var(--font-round);font-weight:800;font-size:32px;letter-spacing:3px;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.7)}
-.card{position:absolute;width:124px;height:168px;border-radius:16px;border:2px solid;padding:9px 6px 8px;display:flex;flex-direction:column;align-items:center;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.65);cursor:pointer;user-select:none;-webkit-user-select:none}
+.card{position:absolute;width:124px;height:194px;border-radius:16px;border:2px solid;padding:9px 6px 8px;display:flex;flex-direction:column;align-items:center;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.65);cursor:pointer;user-select:none;-webkit-user-select:none}
 .card.m{background:linear-gradient(180deg,#d9e9f7,#bcd6ef);border-color:#7fb2dd;color:#17324a}
 .card.f{background:linear-gradient(180deg,#f9e0e9,#f2c6d6);border-color:#e79bb5;color:#4a1f30}
 .card.u{background:linear-gradient(180deg,#e7e7eb,#d0d0d8);border-color:#a9a9b2;color:#33333a}
@@ -97,7 +97,9 @@ button:active{transform:translateY(1px)}
 .cropFootRow button.save{background:linear-gradient(180deg,#e3b356,#c99334);color:#2a1d05;border-color:#a97c26;font-weight:700}
 .card .nm{font-family:var(--font-round);font-weight:700;line-height:1.15;margin-top:3px;white-space:nowrap;max-width:112px}
 .card .age{font-size:12.5px;opacity:.85;margin-top:2px;min-height:16px}
-.card .yrs{font-size:12px;font-weight:700;margin-top:auto;letter-spacing:.4px;white-space:nowrap}
+.card .yrs{font-size:12px;font-weight:700;margin-top:auto;letter-spacing:.4px;white-space:nowrap;text-align:center;line-height:1.35}
+.card .yrs .yrsDate{display:block}
+.card .yrs .yrsSep{display:block;font-size:10px;line-height:1.15;opacity:.6}
 .arrowBtn{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;background:transparent;border:none;padding:0;z-index:5;display:flex;align-items:center;justify-content:center}
 .arrowBtn .dot{width:23px;height:23px;border-radius:50%;background:#eef1f6;border:2.5px solid #888;color:#26314a;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 7px rgba(0,0,0,.55);line-height:1}
 .arrowBtn .dot.plus{background:#e2f5e8;color:#128a3e}
@@ -129,7 +131,7 @@ button:active{transform:translateY(1px)}
 #toast{position:fixed;left:50%;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);background:#232f47;border:1px solid var(--border);color:#eef2fa;border-radius:var(--r-menu);padding:10px 14px;font-size:14.5px;box-shadow:0 12px 34px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.22s;z-index:90;display:flex;gap:12px;align-items:center;width:max-content;max-width:92vw}
 #toast button{white-space:nowrap;flex:none}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
-/* 下方狀態面板開啟時，提示改到上方顯示，不疊住面板文字（PNG／JSON 共用） */
+/* 下方狀態面板開啟時，提示改到上方顯示，不疊住面板文字（PDF／JSON 共用） */
 body.modalOpen #toast{bottom:auto;top:64px;transform:translateX(-50%) translateY(-20px)}
 body.modalOpen #toast.show{transform:translateX(-50%) translateY(0)}
 #toast button{background:none;border:none;color:#f0c66d;font-weight:700;font-size:15px;padding:6px 4px;min-height:36px}
@@ -208,11 +210,11 @@ input::placeholder,textarea::placeholder{color:#71809c}
 #formErr button{margin-top:6px;background:#7a2323;color:#fff;border:none;border-radius:var(--r-item);padding:7px 12px;font-size:15px;min-height:36px}
 .modalTitle{font-size:18px;font-weight:700;margin:2px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--sep);color:#f0c66d}
 .modalBody{font-size:15px;line-height:1.75;color:#dbe3f2;white-space:pre-wrap;word-break:break-word}
-/* PNG 產生中轉圈＋完成預覽（下載沒反應時可長按圖片儲存） */
+/* PDF 產生中轉圈＋完成預覽 */
 .busySpin{width:36px;height:36px;border-radius:50%;border:4px solid #3a4a6b;border-top-color:#f0c66d;animation:busySpin .8s linear infinite;margin:16px auto 6px}
 @keyframes busySpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.busySpin{animation-duration:2.4s}}
-.pngPreview{display:block;width:100%;max-height:56dvh;object-fit:contain;background:#101827;border:1px solid var(--border);border-radius:var(--r-btn);-webkit-touch-callout:default}
+.pdfPreview{display:block;width:100%;max-height:56dvh;object-fit:contain;background:#101827;border:1px solid var(--border);border-radius:var(--r-btn);-webkit-touch-callout:default}
 .dlMeta{margin-top:10px;font-size:15px;line-height:1.7;color:#c8d2e4}
 select{max-width:190px}
 @media(max-width:380px){
@@ -306,7 +308,7 @@ select{max-width:190px}
 'use strict';
 /* ============ 資料 ============ */
 var LS_KEY='family-tree-v1';
-var CARD_W=124,CARD_H=168,ROW_GAP=104,BLOCK_GAP=34,COUPLE_GAP=30;
+var CARD_W=124,CARD_H=194,ROW_GAP=104,BLOCK_GAP=34,COUPLE_GAP=30;
 /* 連線走道層距：共同線帶與子女橫線帶各走各的高度，
    不同支線的平行線至少錯開這個距離（子女橫線 26px、共同線 20px），
    不貼在一起看成一條；轉彎圓角半徑 9px 也不會碰到鄰近的平行線 */
@@ -1684,7 +1686,7 @@ function planLines(pos,cv,gen,laneInfo){
      若兩臂都不穿過接點（L 型轉角）→ 修剪兩線段、以圓弧（半徑約 9px）接合；
      若任一臂穿過接點（T 型接點）→ 在凹角補圓滑肩部（半徑約 8.5px）。
      弧／肩部用垂直線的顏色（子女垂線、主幹各自的支線色），
-     交叉缺口（halo）與＋／−鈕不受影響。畫面與 PNG 共用。 */
+     交叉缺口（halo）與＋／−鈕不受影響。畫面與 PDF 共用。 */
   var corners=[];
   (function buildCorners(){
     var seen={};
@@ -1740,7 +1742,7 @@ function planLines(pos,cv,gen,laneInfo){
   return {segments:segments,badges:badges,arrows:arrows,corners:corners};
 }
 
-/* ============ 年齡與年份文字 ============ */
+/* ============ 年齡與日期文字 ============ */
 function dateObj(d){if(!d||!d.y)return null;
   return new Date(+d.y,(+d.m||1)-1,+d.d||1);}
 function ageText(p){
@@ -1759,13 +1761,14 @@ function ageText(p){
   var age2=now.getFullYear()-b.getFullYear();
   if(now<new Date(now.getFullYear(),b.getMonth(),b.getDate()))age2--;
   return age2+'歲';}
-function yearsText(p){
-  var by=p.birth&&p.birth.y?p.birth.y:'',dy=p.death&&p.death.y?p.death.y:'';
-  if(by&&dy)return by+' - '+dy;
-  if(by&&p.deceased)return by+' - 未知';
-  if(by)return by+' - 存';
-  if(dy)return '未知 - '+dy;
-  return p.deceased?'歿':'存';}
+/* 卡片日期三行：出生 年/月/日、分隔線「|」、身故 年/月/日。
+   不清楚的以吉年／吉月／吉日代替（例：1945/吉月/吉日、吉年/吉月/吉日）；
+   還在世第二行顯示「存」。畫面與 PDF 共用。 */
+function fmtDate(d){d=d||{};
+  function pad2(v){v=String(v);return /^\d$/.test(v)?'0'+v:v;}
+  return (d.y?String(d.y):'吉年')+'/'+(d.m?pad2(d.m):'吉月')+'/'+(d.d?pad2(d.d):'吉日');}
+function dateLines(p){
+  return [fmtDate(p.birth),p.deceased?fmtDate(p.death):'存'];}
 function avatarSVG(gender){
   if(gender==='m')return '<svg class="avatar" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#bcd8f2"/><path d="M12 56c2-10 9-15 18-15s16 5 18 15z" fill="#3f7fbf"/><circle cx="30" cy="27" r="11" fill="#f6cf9f"/><path d="M19 26c0-8 5-12 11-12s11 4 11 12c-3-5-7-6-11-6s-8 1-11 6z" fill="#2e2a26"/></svg>';
   if(gender==='f')return '<svg class="avatar" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#f6cdd9"/><path d="M17 16c-3 14-2 26 1 34h24c3-8 4-20 1-34-4-6-22-6-26 0z" fill="#4a3226"/><path d="M14 56c2-9 8-14 16-14s14 5 16 14z" fill="#e77ba2"/><circle cx="30" cy="26" r="10.5" fill="#f8d3ab"/><path d="M19.5 25c1-7 5-10 10.5-10s9.5 3 10.5 10c-3-4-6.5-5.5-10.5-5.5s-7.5 1.5-10.5 5.5z" fill="#4a3226"/></svg>';
@@ -1778,7 +1781,7 @@ var GEN_NAMES=['第一代','第二代','第三代','第四代','第五代','第�
 function genName(g){return GEN_NAMES[g]||('第'+(g+1)+'代');}
 /* 每一代橫向背景區間：柔和暗色六色循環（藍／青綠／橄欖／琥珀棕／
    酒紅／紫），相鄰代顏色明顯不同又不刺眼，卡片、連線、世代標示
-   都讀得清楚；畫面與 PNG 共用同一組顏色 */
+   都讀得清楚；畫面與 PDF 共用同一組顏色 */
 var GEN_BAND_COLORS=['#182c47','#14362e','#2e3319','#3a2a18','#3a1f2e','#2a2145'];
 function genBandColor(g){
   return GEN_BAND_COLORS[((g%GEN_BAND_COLORS.length)+GEN_BAND_COLORS.length)%GEN_BAND_COLORS.length];}
@@ -1828,7 +1831,7 @@ function render(){
       +(p.photo?'<img class="avatar" src="'+esc(p.photo)+'" alt="">':avatarSVG(p.gender))
       +'<div class="nm" style="font-size:'+nameFontSize(p.name)+'px">'+esc(p.name||'（未命名）')+'</div>'
       +'<div class="age">'+esc(ageText(p))+'</div>'
-      +'<div class="yrs">'+esc(yearsText(p))+'</div></div>';});
+      +'<div class="yrs"><span class="yrsDate">'+esc(dateLines(p)[0])+'</span><span class="yrsSep">|</span><span class="yrsDate">'+esc(dateLines(p)[1])+'</span></div></div>';});
   L.arrows.forEach(function(a,i){
     /* 展開中＝紅−（點了收合）；收合中／家人遭隱藏＝綠＋（點了展開／顯示回來） */
     var expanded=a.dir==='up';
@@ -2801,7 +2804,7 @@ function showModal(title,bodyHTML,buttons){
     row.appendChild(btn);});
   document.getElementById('modalOverlay').classList.add('open');
   document.body.classList.add('modalOpen');}
-/* 下載狀態面板（PNG／JSON 共用）：點擊立即在下方顯示「產生中」，
+/* 下載狀態面板（PDF／JSON 共用）：點擊立即在下方顯示「產生中」，
    完成／失敗再換成結果面板，不要讓使用者以為沒反應 */
 function showBusyModal(title,msg,msgId){
   showModal(title,'<div class="busySpin"></div><div id="'+msgId+'" style="text-align:center">'+esc(msg)+'</div>',[{label:'關閉'}]);}
@@ -2815,14 +2818,14 @@ function fileSizeText(size){
 function downloadBlobUrl(url,filename){
   var a=document.createElement('a');a.href=url;a.download=filename;a.rel='noopener';
   document.body.appendChild(a);a.click();a.remove();}
-/* PNG／JSON 下載檔名統一：家譜＋月＋日＋時＋分，
-   如「家譜1223_0756.png」／「家譜1223_0756.json」（月日時分各補零兩位）。 */
+/* PDF／JSON 下載檔名統一：家譜＋月＋日＋時＋分，
+   如「家譜1223_0756.pdf」／「家譜1223_0756.json」（月日時分各補零兩位）。 */
 function exportFilename(ext){
   var d=new Date();
   function p(n){return (n<10?'0':'')+n;}
   return '家譜'+p(d.getMonth()+1)+p(d.getDate())
     +'_'+p(d.getHours())+p(d.getMinutes())+'.'+ext;}
-/* ============ PNG 匯出（與畫面共用連線規劃） ============ */
+/* ============ PDF 匯出（與畫面共用連線規劃，整棵家譜一頁） ============ */
 function roundRect(ctx,x,y,w,h,r){ctx.beginPath();
   ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
   ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
@@ -2928,8 +2931,12 @@ async function renderToCanvas(maxScale){
     ctx.fillText(p.name||'（未命名）',ax,po.y+88,112);
     ctx.globalAlpha=(p.faded?.4:1)*.78;ctx.font='12.5px cwTeXYen,"PingFang TC","Microsoft JhengHei",sans-serif';
     ctx.fillText(ageText(p),ax,po.y+112);
-    ctx.globalAlpha=p.faded?.4:1;ctx.font='700 11.5px cwTeXYen,"PingFang TC","Microsoft JhengHei",sans-serif';
-    ctx.fillText(yearsText(p),ax,po.y+CARD_H-16);
+    ctx.globalAlpha=p.faded?.4:1;ctx.font='700 12px cwTeXYen,"PingFang TC","Microsoft JhengHei",sans-serif';
+    ctx.fillText(dateLines(p)[0],ax,po.y+CARD_H-45);
+    ctx.globalAlpha=(p.faded?.4:1)*.6;ctx.font='700 10px cwTeXYen,"PingFang TC","Microsoft JhengHei",sans-serif';
+    ctx.fillText('|',ax,po.y+CARD_H-32);
+    ctx.globalAlpha=p.faded?.4:1;ctx.font='700 12px cwTeXYen,"PingFang TC","Microsoft JhengHei",sans-serif';
+    ctx.fillText(dateLines(p)[1],ax,po.y+CARD_H-19);
     ctx.restore();
     roundRect(ctx,po.x,po.y,CARD_W,CARD_H,16);
     ctx.strokeStyle=border;ctx.lineWidth=2;ctx.stroke();
@@ -2943,81 +2950,130 @@ async function renderToCanvas(maxScale){
     if(!expanded){ctx.moveTo(a.x,a.y-5);ctx.lineTo(a.x,a.y+5);}
     ctx.stroke();});
   return canvas;}
-/* canvas 轉 PNG blob：toBlob 失敗（回傳 null／不回呼／丟錯）時
-   改走 toDataURL 轉換，兩者都失敗才回 null 交給上層縮小重試 */
-function canvasToPngBlob(canvas){
+/* canvas 轉 JPEG bytes：PDF 內嵌圖片用。toBlob 失敗（回傳 null／
+   不回呼／丟錯）時改走 toDataURL，兩者都失敗回 null 交上層縮小重試 */
+function canvasToJpegBytes(canvas){
   return new Promise(function(resolve){
     var done=false;
-    function finish(blob){if(!done){done=true;resolve(blob&&blob.size?blob:null);}}
+    function finish(bytes){if(!done){done=true;resolve(bytes&&bytes.length?bytes:null);}}
     function viaDataUrl(){
       try{
-        var url=canvas.toDataURL('image/png');
+        var url=canvas.toDataURL('image/jpeg',0.92);
         var bin=atob(url.split(',')[1]||''),bytes=new Uint8Array(bin.length);
         for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-        finish(new Blob([bytes],{type:'image/png'}));
+        finish(bytes);
       }catch(e){finish(null);}}
     var timer=setTimeout(viaDataUrl,45000);
     try{
       if(canvas.toBlob){
         canvas.toBlob(function(blob){
           clearTimeout(timer);
-          if(blob&&blob.size)finish(blob);else viaDataUrl();
-        },'image/png');
+          if(!blob||!blob.size){viaDataUrl();return;}
+          if(blob.arrayBuffer){
+            blob.arrayBuffer().then(function(buf){finish(new Uint8Array(buf));},
+              function(){viaDataUrl();});
+          }else{
+            var fr=new FileReader();
+            fr.onload=function(){finish(new Uint8Array(fr.result));};
+            fr.onerror=function(){viaDataUrl();};
+            fr.readAsArrayBuffer(blob);
+          }
+        },'image/jpeg',0.92);
       }else{clearTimeout(timer);viaDataUrl();}
     }catch(e){clearTimeout(timer);viaDataUrl();}
   });}
-var pngBusy=false,pngPreviewUrl='';
-async function exportPNG(){
+/* 把整棵家譜圖包成單頁 PDF：頁面比例與家譜圖一致（長邊上限 5000pt），
+   開啟後可放大看細節、直接列印。不靠外部函式庫，單檔離線也能產生。 */
+function buildPdfBlob(jpeg,w,h){
+  var scale=Math.min(1,5000/w,5000/h);
+  var pw=Math.max(72,Math.round(w*scale)),ph=Math.max(72,Math.round(h*scale));
+  var chunks=[],offsets=[],pos=0;
+  function push(data){
+    if(typeof data==='string'){
+      var bytes=new Uint8Array(data.length);
+      for(var i=0;i<data.length;i++)bytes[i]=data.charCodeAt(i)&255;
+      data=bytes;}
+    chunks.push(data);pos+=data.length;}
+  function obj(num,body){offsets[num]=pos;push(num+' 0 obj\n'+body+'\nendobj\n');}
+  function streamObj(num,dict,data){
+    offsets[num]=pos;
+    push(num+' 0 obj\n<< '+dict+' /Length '+data.length+' >>\nstream\n');
+    push(data);push('\nendstream\nendobj\n');}
+  var titleHex='FEFF';
+  '家譜'.split('').forEach(function(ch){
+    var code=ch.charCodeAt(0).toString(16).toUpperCase();
+    titleHex+=('0000'+code).slice(-4);});
+  push('%PDF-1.4\n%\xe2\xe3\xcf\xd3\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pw+' '+ph+']'
+    +' /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>');
+  streamObj(4,'','q '+pw+' 0 0 '+ph+' 0 0 cm /Im0 Do Q');
+  streamObj(5,'/Type /XObject /Subtype /Image /Width '+w+' /Height '+h
+    +' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode',jpeg);
+  obj(6,'<< /Title <'+titleHex+'> /Producer (Family Tree) >>');
+  var xrefPos=pos;
+  push('xref\n0 7\n0000000000 65535 f \n');
+  for(var n=1;n<=6;n++)
+    push(('0000000000'+offsets[n]).slice(-10)+' 00000 n \n');
+  push('trailer\n<< /Size 7 /Root 1 0 R /Info 6 0 R >>\nstartxref\n'
+    +xrefPos+'\n%%EOF\n');
+  return new Blob(chunks,{type:'application/pdf'});}
+var pdfBusy=false,pdfDownloadUrl='',pdfPreviewUrl='';
+async function exportPDF(){
   if(!allPeople().length){toast('還沒有資料，先填第一位');return;}
-  if(pngBusy){toast('PNG 產生中，請稍等');return;}
-  pngBusy=true;
-  showBusyModal('PNG 產生中','正在產生整棵家譜圖片，人多時需要幾秒鐘…','pngBusyMsg');
+  if(pdfBusy){toast('PDF 產生中，請稍等');return;}
+  pdfBusy=true;
+  showBusyModal('PDF 產生中','正在產生整棵家譜 PDF，人多時需要幾秒鐘…','pdfBusyMsg');
   await waitPaint();
-  var filename=exportFilename('png');
-  var blob=null,canvas=null;
+  var filename=exportFilename('pdf');
+  var jpeg=null,canvas=null;
   /* 依序嘗試：安全倍率 → 逐步縮小，任一成功就停。
      手機記憶體不足或畫布超限時自動降級，不會整次失敗沒反應。 */
   var attempts=[2,1.4,1,0.7,0.5];
-  for(var i=0;i<attempts.length&&!blob;i++){
+  for(var i=0;i<attempts.length&&!jpeg;i++){
     try{
       if(i>0){
-        var msg=document.getElementById('pngBusyMsg');
-        if(msg)msg.textContent='圖片太大，改用較小尺寸重新產生…';
+        var msg=document.getElementById('pdfBusyMsg');
+        if(msg)msg.textContent='圖太大，改用較小尺寸重新產生…';
         await new Promise(function(r){setTimeout(r,30);});
       }
       canvas=await renderToCanvas(attempts[i]);
-      blob=await canvasToPngBlob(canvas);
-    }catch(e){blob=null;}
-    if(!blob)canvas=null;
+      jpeg=await canvasToJpegBytes(canvas);
+    }catch(e){jpeg=null;}
+    if(!jpeg)canvas=null;
   }
-  pngBusy=false;
-  if(!blob||!canvas){
-    showModal('PNG 產生失敗',
-      '這台裝置暫時產生不出 PNG（可能是圖片太大或記憶體不足）。\n可以收合一些分支讓圖變小後再試，或先用「JSON 備份」保存資料。',
-      [{label:'關閉'},{label:'再試一次',primary:true,keep:true,fn:function(){exportPNG();}}]);
+  pdfBusy=false;
+  if(!jpeg||!canvas){
+    showModal('PDF 產生失敗',
+      '這台裝置暫時產生不出 PDF（可能是圖太大或記憶體不足）。\n可以收合一些分支讓圖變小後再試，或先用「JSON 備份」保存資料。',
+      [{label:'關閉'},{label:'再試一次',primary:true,keep:true,fn:function(){exportPDF();}}]);
     return;}
-  if(pngPreviewUrl)URL.revokeObjectURL(pngPreviewUrl);
-  pngPreviewUrl=URL.createObjectURL(blob);
-  var url=pngPreviewUrl;
+  var blob=buildPdfBlob(jpeg,canvas.width,canvas.height);
+  if(pdfDownloadUrl)URL.revokeObjectURL(pdfDownloadUrl);
+  if(pdfPreviewUrl)URL.revokeObjectURL(pdfPreviewUrl);
+  pdfDownloadUrl=URL.createObjectURL(blob);
+  pdfPreviewUrl=URL.createObjectURL(new Blob([jpeg],{type:'image/jpeg'}));
+  var url=pdfDownloadUrl;
   var sizeText=fileSizeText(blob.size);
-  /* 先嘗試自動下載；同時開預覽當備援——手機瀏覽器／內嵌視窗
-     若擋下自動下載，使用者還能點按鈕或長按圖片儲存，不會沒反應。 */
+  /* 先嘗試自動下載；同時開完成面板當備援——手機瀏覽器／內嵌視窗
+     若擋下自動下載，使用者還能點按鈕或分享儲存，不會沒反應。 */
   downloadBlobUrl(url,filename);
   var buttons=[{label:'關閉'}];
   var file=null;
-  try{file=new File([blob],filename,{type:'image/png'});}catch(e){}
+  try{file=new File([blob],filename,{type:'application/pdf'});}catch(e){}
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
     buttons.push({label:'分享／儲存',keep:true,fn:function(){
       navigator.share({files:[file],title:'家譜'}).catch(function(err){
         if(!err||err.name!=='AbortError')
-          toast('分享沒成功，請點「下載 PNG」或長按圖片儲存');});}});}
-  buttons.push({label:'下載 PNG',primary:true,keep:true,fn:function(){
+          toast('分享沒成功，請點「下載 PDF」再試一次');});}});}
+  buttons.push({label:'下載 PDF',primary:true,keep:true,fn:function(){
     downloadBlobUrl(url,filename);
-    toast('已開始下載 PNG；若沒出現，長按上方圖片儲存');}});
-  showModal('PNG 已產生',
-    '<img class="pngPreview" src="'+url+'" alt="家譜 PNG 預覽">'
-    +'<div class="dlMeta">檔名 '+filename+'・圖片尺寸 '+canvas.width+' × '+canvas.height+'・大小 '+sizeText
-    +'\n已嘗試自動下載。若下載沒出現，點下方「下載 PNG」，或長按上方圖片選「儲存圖片」。</div>',
+    toast('已開始下載 PDF；若沒出現，請再點一次「下載 PDF」');}});
+  showModal('PDF 已產生',
+    '<img class="pdfPreview" src="'+pdfPreviewUrl+'" alt="家譜預覽">'
+    +'<div class="dlMeta">檔名 '+filename+'・整棵家譜一頁・大小 '+sizeText
+    +'\n已嘗試自動下載。若下載沒出現，點下方「下載 PDF」再試一次。</div>',
     buttons);}
 
 function applyImportedState(st,sourceLabel){
@@ -3047,7 +3103,7 @@ async function exportJSON(){
   if(!allPeople().length){toast('還沒有資料，先填第一位');return;}
   if(jsonBusy){toast('JSON 產生中，請稍等');return;}
   jsonBusy=true;
-  /* 跟 PNG 一樣：點擊立即在下方顯示產生中，完成／失敗都有狀態面板 */
+  /* 跟 PDF 一樣：點擊立即在下方顯示產生中，完成／失敗都有狀態面板 */
   showBusyModal('JSON 產生中','正在產生 JSON 備份（含頭像照片），人多時需要幾秒鐘…','jsonBusyMsg');
   await waitPaint();
   var filename=exportFilename('json');
@@ -3253,9 +3309,9 @@ function clearLocalData(){
 (function(){
   var dlMenu=document.getElementById('dlMenu');
   var menu=document.getElementById('menu');
-  /* 備份/還原選單：PNG／JSON 備份＋匯入還原，每項一行小字說明用途 */
+  /* 備份/還原選單：PDF／JSON 備份＋匯入還原，每項一行小字說明用途 */
   var dlItems=[
-    {label:'儲存 PNG 圖片',desc:'整棵家譜圖片，方便傳給家人',fn:exportPNG},
+    {label:'儲存 PDF 檔案',desc:'整棵家譜 PDF，方便傳給家人／列印',fn:exportPDF},
     {label:'儲存 JSON 備份',desc:'完整備份，換手機／電腦還原',fn:exportJSON},
     {label:'讀取 JSON 備份',desc:'選備份檔，還原整棵家譜',fn:function(){pickFile('.json,application/json');}}
   ];
