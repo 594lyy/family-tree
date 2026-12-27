@@ -216,9 +216,20 @@ input::placeholder,textarea::placeholder{color:#71809c}
 @media(prefers-reduced-motion:reduce){.busySpin{animation-duration:2.4s}}
 .pdfPreview{display:block;width:100%;max-height:56dvh;object-fit:contain;background:#101827;border:1px solid var(--border);border-radius:var(--r-btn);-webkit-touch-callout:default}
 .dlMeta{margin-top:10px;font-size:15px;line-height:1.7;color:#c8d2e4}
-/* 同頁彈窗上傳：上傳畫面直接嵌在彈窗裡，不跳去別的網頁 */
-.uploadHint{margin:0 0 10px;font-size:14.5px;line-height:1.65;color:#c8d2e4}
-.uploadFrame{display:block;width:100%;height:min(66dvh,620px);border:1px solid var(--border);border-radius:var(--r-btn);background:#0e1420}
+/* 同頁上傳表單：直接在本頁彈窗填名字上傳，不嵌外部畫面、不跳頁 */
+.uploadHint{margin:0 0 12px;font-size:14.5px;line-height:1.65;color:#c8d2e4}
+.uploadField{margin:0 0 10px}
+.uploadField label{display:block;font-size:14px;color:#c8d2e4;margin:0 0 6px}
+.uploadField input{width:100%;box-sizing:border-box;min-height:44px;border-radius:var(--r-btn);border:1px solid var(--border);background:#141d2e;color:#e8ecf4;font-size:16px;padding:10px 12px;font-family:inherit}
+.uploadField input:focus{outline:none;border-color:#d9a441}
+.uploadBar{height:10px;border-radius:999px;background:#232f47;overflow:hidden;margin:12px 0 6px;display:none}
+.uploadBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c99334,#f0c66d);border-radius:999px;transition:width .25s}
+#upStatus{font-size:14.5px;line-height:1.65;color:#c8d2e4}
+#upStatus.err{color:#ffb9c0}
+#upStatus.ok{color:#9fe8b1;font-weight:700}
+.uploadFallback{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.uploadFallback.show{display:flex}
+.uploadFallback button{border-radius:var(--r-btn);padding:10px 13px;font-size:15px;min-height:var(--ctl-h);border:1px solid var(--border);background:#232f47;color:#e8ecf4;font-family:inherit}
 select{max-width:190px}
 @media(max-width:380px){
  /* 新增子女的另一位家長／新增配偶的狀態列在 360 寬本來就換第二行，
@@ -3145,20 +3156,23 @@ async function exportJSON(){
     '<div class="dlMeta" style="margin-top:0">檔名 '+filename+'・共 '+peopleCount+' 人・頭像 '+photoCount+' 張・大小 '+fileSizeText(blob.size)
     +'\n已嘗試自動下載。若下載沒出現，點下方「下載 JSON」再試一次。</div>',
     buttons);}
-/* ============ 一鍵上傳給站長（同頁彈窗） ============
-   把 JSON 備份（與「儲存 JSON 備份」相同內容，含頭像）gzip 壓縮＋
-   base64url 編碼，放在上傳頁網址的 #auto= 後面，嵌在本頁彈窗裡顯示，
-   不跳去別的網頁，網友不用自己存檔再選檔。網址太長（頭像很多）
-   或壓縮失敗時，改走手動：自動下載 JSON，並在同一個彈窗裡
-   顯示上傳畫面（無 hash）選檔上傳。彈窗若被瀏覽器擋住顯示空白，
-   底部保留「改開新分頁」備援。 */
+/* ============ 同頁上傳給站長 ============
+   直接在本頁彈窗填名字，把 JSON 備份（與「儲存 JSON 備份」相同內容，
+   含頭像）分段傳到上傳管理，不嵌外部畫面（會被擋）、不跳去別的網頁。
+   傳送失敗時才顯示備援：改開新分頁上傳（小資料自動帶入）或下載 JSON。 */
 var UPLOAD_URL='https://muse.ai/s/zu-pu-shang-chuan-guan-li-rxv6xdxuxvrxtxfxdj/5izXYnZRyBBORh07imrhW9UO1CgsGq1y2_yJ2noTA18';
+var UPLOAD_MAX_BYTES=20*1024*1024;
 var uploadBusy=false;
 function base64UrlEncode(bytes){
   var bin='',CHUNK=0x8000;
   for(var i=0;i<bytes.length;i+=CHUNK)
     bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CHUNK));
   return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function bytesToBase64(bytes){
+  var bin='',CHUNK=0x8000;
+  for(var i=0;i<bytes.length;i+=CHUNK)
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CHUNK));
+  return btoa(bin);}
 async function gzipBase64Url(text){
   if(typeof CompressionStream==='undefined')throw new Error('no-compression');
   var cs=new CompressionStream('gzip');
@@ -3170,51 +3184,177 @@ async function gzipBase64Url(text){
   var buf=await Promise.race([readPromise,
     new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},20000);})]);
   return base64UrlEncode(new Uint8Array(buf));}
-/* 同頁彈窗顯示上傳畫面：iframe 嵌上傳頁，家譜留在本頁不跳走 */
-function showUploadFrameModal(title,hint,url,extraButtons){
-  var buttons=[{label:'關閉'}].concat(extraButtons||[]);
-  buttons.push({label:'改開新分頁',keep:true,
-    fn:function(){window.open(url,'_blank','noopener');}});
-  showModal(title,
-    '<p class="uploadHint">'+hint
-    +'\n若下方畫面空白，請點「改開新分頁」。</p>'
-    +'<iframe class="uploadFrame" title="上傳家譜檔案" src="'+esc(url)+'"></iframe>',
-    buttons);}
-function manualUploadFallback(jsonText,reason){
-  var filename=exportFilename('json');
+/* 上傳管理的動作通道：POST {action,args}，回傳 {data} */
+async function uploadAction(action,args){
+  var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},120000):null;
+  try{
+    var res=await fetch(UPLOAD_URL+'/actions',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:action,args:args,
+        actionCallId:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'up-'+Date.now()}),
+      signal:ctrl?ctrl.signal:undefined});
+    var body=null;
+    try{body=await res.json();}catch(e){}
+    if(!res.ok)throw new Error('http-'+res.status);
+    if(body&&body.error)throw new Error('action-error');
+    return (body&&'data' in body)?body.data:body;
+  }finally{if(timer)clearTimeout(timer);}}
+async function uploadJsonToManager(blob,meta,onProgress){
+  var init;
+  try{init=await uploadAction('uploadInit',meta);}
+  catch(e){e.stage='init';throw e;}
+  if(!init||!init.uploadId)throw new Error('init-failed');
+  var chunkSize=init.chunkSize||768*1024;
+  var total=init.totalChunks||Math.ceil(blob.size/chunkSize);
+  for(var i=0;i<total;i++){
+    var slice=blob.slice(i*chunkSize,(i+1)*chunkSize);
+    var dataBase64=bytesToBase64(new Uint8Array(await slice.arrayBuffer()));
+    var ok=false,lastErr=null;
+    for(var attempt=0;attempt<2&&!ok;attempt++){
+      try{
+        var r=await uploadAction('uploadChunk',
+          {uploadId:init.uploadId,index:i,dataBase64:dataBase64});
+        ok=!!(r&&r.ok);
+        if(!ok)lastErr=new Error('chunk-rejected');
+      }catch(e){lastErr=e;}}
+    if(!ok)throw lastErr||new Error('chunk-failed');
+    if(onProgress)onProgress(i+1,total);}
+  var fin=await uploadAction('uploadFinalize',
+    Object.assign({uploadId:init.uploadId},meta));
+  if(!fin||!fin.ok)throw new Error('finalize-'+((fin&&fin.error)||'failed'));
+  return fin;}
+/* 備用通道：瀏覽器跨來源限制擋住一般傳送時，改用不需預檢的送出方式。
+   這種方式讀不到伺服器回覆，送出後無法在本頁確認結果，只能請站長確認。 */
+async function uploadActionNoCors(action,args){
+  await fetch(UPLOAD_URL+'/actions',{
+    method:'POST',mode:'no-cors',
+    headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify({action:action,args:args,
+      actionCallId:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'up-'+Date.now()})});}
+async function uploadJsonNoCors(blob,meta,onProgress){
+  var uploadId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID()
+    :'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){
+      var r=Math.random()*16|0;return (c=='x'?r:(r&0x3|0x8)).toString(16);});
+  var chunkSize=768*1024;
+  var total=Math.ceil(blob.size/chunkSize);
+  for(var i=0;i<total;i++){
+    var slice=blob.slice(i*chunkSize,(i+1)*chunkSize);
+    var dataBase64=bytesToBase64(new Uint8Array(await slice.arrayBuffer()));
+    await uploadActionNoCors('uploadChunk',
+      {uploadId:uploadId,index:i,dataBase64:dataBase64});
+    if(onProgress)onProgress(i+1,total);}
+  await uploadActionNoCors('uploadFinalize',
+    Object.assign({uploadId:uploadId},meta));}
+function downloadUploadJson(jsonText,filename){
   var blob=new Blob([jsonText],{type:'application/json'});
   if(jsonDownloadUrl)URL.revokeObjectURL(jsonDownloadUrl);
   jsonDownloadUrl=URL.createObjectURL(blob);
-  try{downloadBlobUrl(jsonDownloadUrl,filename);}catch(e){}
-  showUploadFrameModal('上傳家譜檔案',
-    reason+'\n已自動下載 JSON（'+filename+'），請在下方畫面選剛下載的 JSON 檔案，上傳給站長。',
-    UPLOAD_URL,
-    [{label:'下載 JSON',keep:true,fn:function(){downloadBlobUrl(jsonDownloadUrl,filename);}}]);}
-async function oneClickUpload(){
-  if(uploadBusy){toast('正在打包家譜，請稍等');return;}
+  downloadBlobUrl(jsonDownloadUrl,filename);}
+/* 備援：改開新分頁到上傳頁，小資料用 #auto= 自動帶入 */
+async function openUploadPageFallback(jsonText,filename){
+  try{
+    var encoded=await gzipBase64Url(jsonText);
+    var url=UPLOAD_URL+'#auto='+encoded;
+    if(url.length<=60000){window.open(url,'_blank','noopener');return;}
+  }catch(e){}
+  downloadUploadJson(jsonText,filename);
+  toast('已下載 JSON，請在新分頁選剛下載的檔案上傳');
+  window.open(UPLOAD_URL,'_blank','noopener');}
+function showUploadModal(jsonText){
+  var filename=exportFilename('json');
+  var blob=new Blob([jsonText],{type:'application/json'});
+  var peopleCount=allPeople().length;
+  var body='<p class="uploadHint">家譜共 '+peopleCount+' 人・大小 '+fileSizeText(blob.size)
+    +'，填好名字按「確認上傳」，直接在本頁傳給站長，不用離開這頁。</p>'
+    +'<div class="uploadField"><label for="upName">你的名字（必填）</label>'
+    +'<input id="upName" type="text" maxlength="50" autocomplete="name" placeholder="例如：王小明"></div>'
+    +'<div class="uploadField"><label for="upNote">備註（選填）</label>'
+    +'<input id="upNote" type="text" maxlength="500" placeholder="想跟站長說的話"></div>'
+    +'<div class="uploadBar" id="upBar"><i id="upBarFill"></i></div>'
+    +'<div id="upStatus"></div>'
+    +'<div class="uploadFallback" id="upFallback">'
+    +'<button type="button" id="upOpenPage">改開新分頁上傳</button>'
+    +'<button type="button" id="upDownload">下載 JSON</button></div>';
+  showModal('上傳家譜檔案',body,[
+    {label:'關閉'},
+    {label:'確認上傳',primary:true,keep:true,fn:function(){startUpload();}}]);
+  document.getElementById('upOpenPage').onclick=function(){
+    openUploadPageFallback(jsonText,filename);};
+  document.getElementById('upDownload').onclick=function(){
+    downloadUploadJson(jsonText,filename);
+    toast('已開始下載 JSON');};
+  var nameInput=document.getElementById('upName');
+  nameInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();startUpload();}});
+  async function startUpload(){
+    if(uploadBusy){toast('正在上傳，請稍等');return;}
+    var status=document.getElementById('upStatus');
+    var bar=document.getElementById('upBar');
+    var fill=document.getElementById('upBarFill');
+    var fallback=document.getElementById('upFallback');
+    var name=nameInput.value.trim();
+    if(!name){
+      status.className='err';status.textContent='請先填你的名字，站長才知道是誰傳的。';
+      nameInput.focus();return;}
+    uploadBusy=true;
+    fallback.classList.remove('show');
+    bar.style.display='block';fill.style.width='0%';
+    status.className='';status.textContent='正在上傳… 0%';
+    var meta={fileName:filename,uploaderName:name,
+      note:document.getElementById('upNote').value.trim(),
+      sizeBytes:blob.size,contentType:'application/json'};
+    try{
+      await uploadJsonToManager(blob,meta,function(done,total){
+        var pct=Math.round(done/total*100);
+        fill.style.width=pct+'%';
+        status.textContent='正在上傳… '+pct+'%';});
+      fill.style.width='100%';
+      status.className='ok';
+      status.textContent='✓ 上傳成功！家譜（'+peopleCount+' 人）已傳給站長，檔名「'+filename+'」。';
+      toast('上傳成功');
+    }catch(e){
+      /* 一般傳送在第一步就被擋（還沒送出任何資料）時，自動改備用通道再送一次 */
+      var sent=false;
+      if(e&&e.stage==='init'){
+        try{
+          status.textContent='正在改用備用方式上傳… 0%';
+          await uploadJsonNoCors(blob,meta,function(done,total){
+            var pct=Math.round(done/total*100);
+            fill.style.width=pct+'%';
+            status.textContent='正在改用備用方式上傳… '+pct+'%';});
+          sent=true;
+        }catch(e2){}}
+      if(sent){
+        fill.style.width='100%';
+        status.className='ok';
+        status.textContent='✓ 已送出！這種傳送方式瀏覽器無法確認結果，'
+          +'請站長在管理頁確認有沒有收到「'+filename+'」；沒收到再用下方「改開新分頁上傳」。';
+        fallback.classList.add('show');
+        toast('已送出，請站長確認');
+      }else{
+        bar.style.display='none';
+        status.className='err';
+        status.textContent='上傳失敗（網路或瀏覽器擋住傳送）。請再按一次「確認上傳」重試，'
+          +'或用下方「改開新分頁上傳」。';
+        fallback.classList.add('show');
+      }
+    }
+    uploadBusy=false;}}
+function oneClickUpload(){
+  if(uploadBusy){toast('正在上傳，請稍等');return;}
   if(!allPeople().length){
     showModal('還沒有資料','家譜還是空的，請先填資料，再點「上傳家譜檔案」傳給站長。',
       [{label:'知道了',primary:true}]);
     return;}
-  uploadBusy=true;
-  showBusyModal('正在打包家譜','正在把家譜打包，請稍等…','uploadBusyMsg');
-  await waitPaint();
   var jsonText=JSON.stringify(S,null,2);
-  try{
-    var encoded=await gzipBase64Url(jsonText);
-    var url=UPLOAD_URL+'#auto='+encoded;
-    if(url.length>60000){
-      manualUploadFallback(jsonText,
-        '家譜資料太大（頭像較多），一鍵傳送的網址太長，改用手動上傳。');
-    }else{
-      showUploadFrameModal('上傳家譜檔案',
-        '家譜已自動帶入，在下方畫面填名字、按「確認上傳」即可，不用離開本頁。',
-        url);
-    }
-  }catch(e){
-    manualUploadFallback(jsonText,'這台裝置無法一鍵打包家譜，改用手動上傳。');
-  }
-  uploadBusy=false;}
+  var size=new Blob([jsonText]).size;
+  if(size>UPLOAD_MAX_BYTES){
+    showModal('家譜太大了','家譜資料超過 20 MB（頭像較多），無法直接上傳。'
+      +'請先「儲存 JSON 備份」，再聯絡站長。',[{label:'知道了',primary:true}]);
+    return;}
+  showUploadModal(jsonText);}
 async function importJSONFile(file){
   try{
     if(file.size>50*1024*1024)throw new Error('too-big');
@@ -3313,7 +3453,7 @@ function clearLocalData(){
   /* 更多選單：其餘功能 */
   var moreItems=[
     {label:'全部展開顯示',desc:'收合／隱藏／淡化一次全部顯示',cls:'goldItem',fn:showAllConfirm},
-    {label:'上傳家譜檔案',desc:'在本頁彈窗上傳給站長',fn:oneClickUpload},
+    {label:'上傳家譜檔案',desc:'在本頁直接上傳給站長',fn:oneClickUpload},
     {label:'清除本機資料',desc:'刪除這台裝置保存的家譜',cls:'danger',fn:clearLocalData}
   ];
   /* 所有選單同一規格：項目之間一律插入同款分隔線，不再有的有、有的沒有 */
