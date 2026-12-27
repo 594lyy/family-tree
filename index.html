@@ -13,6 +13,7 @@
    暗色系、圓滑邊緣，圓角分級（面板20／選單16／按鈕與輸入框12／選單項目10）、
    按鈕與輸入框高44、按鈕字15、大小一致，選單項目間一律同款分隔線區隔 */
 :root{--border:#3a4a6b;--sep:#33425f;--menu-bg:#1c2740;--item-hover:#2a3854;
+--gold-grad:linear-gradient(180deg,#e3b356,#c99334);
 --r-panel:20px;--r-menu:16px;--r-btn:12px;--r-item:10px;--ctl-h:44px;--gap:8px;
 --font-round:'cwTeXYen',"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
 html,body{height:100%}
@@ -29,15 +30,15 @@ button:active{transform:translateY(1px)}
 #stats.hasHidden{cursor:pointer}
 .tbtn{background:#232f47;color:#e8ecf4;border:1px solid var(--border);border-radius:var(--r-btn);padding:8px 14px;font-size:15px;min-height:var(--ctl-h);box-shadow:0 2px 6px rgba(0,0,0,.35);flex:none;white-space:nowrap}
 .tbtn:hover{background:#2b3a58}
-.tbtn.gold{background:linear-gradient(180deg,#e3b356,#c99334);color:#2a1d05;border-color:#a97c26;font-weight:700}
+.tbtn.gold{background:var(--gold-grad);color:#2a1d05;border-color:#a97c26;font-weight:700}
 .menuWrap{position:relative;flex:none}
 .dropdown,.genderMenu,.spouseStatusMenu{position:fixed;background:var(--menu-bg);border:1px solid var(--border);border-radius:var(--r-menu);box-shadow:0 14px 40px rgba(0,0,0,.6);padding:6px;display:none}
 .dropdown{right:12px;width:min(280px,calc(100vw - 24px));max-height:calc(100dvh - 84px);overflow-y:auto;z-index:60}
 .dropdown.open,.genderMenu.open,.spouseStatusMenu.open{display:block}
 /* 選單項目統一：同高、同內距、同字級，項目之間一律同款分隔線 */
-.dropdown button,.dropdown a{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:100%;text-align:left;background:none;border:none;color:#e8ecf4;font-size:15px;font-weight:700;padding:10px 12px;border-radius:var(--r-item);min-height:var(--ctl-h);gap:1px;text-decoration:none;box-sizing:border-box;font-family:inherit;cursor:pointer}
-.dropdown button:hover,.dropdown a:hover{background:var(--item-hover)}
-.dropdown button.goldItem{background:linear-gradient(180deg,#e3b356,#c99334);color:#2a1d05}
+.dropdown button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:100%;text-align:left;background:none;border:none;color:#e8ecf4;font-size:15px;font-weight:700;padding:10px 12px;border-radius:var(--r-item);min-height:var(--ctl-h);gap:1px;text-decoration:none;box-sizing:border-box;font-family:inherit;cursor:pointer}
+.dropdown button:hover{background:var(--item-hover)}
+.dropdown button.goldItem{background:var(--gold-grad);color:#2a1d05}
 .sep{height:1px;background:var(--sep);margin:5px 4px}
 .dropdown button.danger{color:#ff9d9d}
 .dropdown .miDesc{font-size:12px;color:#93a3bd;line-height:1.35;font-weight:400}
@@ -87,14 +88,16 @@ button:active{transform:translateY(1px)}
 .cropZoomRow{display:flex;align-items:center;gap:4px;margin-top:8px}
 .cropZoomRow button{min-width:44px;height:var(--ctl-h);border-radius:var(--r-btn);background:#232f47;color:#e8ecf4;border:1px solid var(--border);font-size:19px;padding:0;flex:none}
 .cropZoomRow button:active{background:#33456a}
-#cropSlider{-webkit-appearance:none;appearance:none;flex:1;height:var(--ctl-h);background:transparent;cursor:pointer;margin:0 8px;min-width:0;touch-action:none}
-#cropSlider::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#3a4a6b}
-#cropSlider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(180deg,#e3b356,#c99334);border:2px solid #f6d488;margin-top:-10px;box-shadow:0 2px 8px rgba(0,0,0,.55)}
-#cropSlider::-moz-range-track{height:6px;border-radius:3px;background:#3a4a6b}
-#cropSlider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#d9a441;border:2px solid #f6d488;box-shadow:0 2px 8px rgba(0,0,0,.55)}
+/* 滑桿共用規格（左下縮放條／頭像調整）：同軌道、同金色圓鈕 */
+#zoomSlider,#cropSlider{-webkit-appearance:none;appearance:none;height:var(--ctl-h);background:transparent;cursor:pointer;touch-action:none}
+#cropSlider{flex:1;margin:0 8px;min-width:0}
+#zoomSlider::-webkit-slider-runnable-track,#cropSlider::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#3a4a6b}
+#zoomSlider::-webkit-slider-thumb,#cropSlider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--gold-grad);border:2px solid #f6d488;margin-top:-9px;box-shadow:0 2px 8px rgba(0,0,0,.55)}
+#zoomSlider::-moz-range-track,#cropSlider::-moz-range-track{height:6px;border-radius:3px;background:#3a4a6b}
+#zoomSlider::-moz-range-thumb,#cropSlider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#d9a441;border:2px solid #f6d488;box-shadow:0 2px 8px rgba(0,0,0,.55)}
 .cropFootRow{display:flex;gap:var(--gap);margin-top:14px;border-top:1px solid var(--sep);padding-top:12px}
 .cropFootRow button{flex:1;border-radius:var(--r-btn);padding:10px 13px;font-size:15px;min-height:var(--ctl-h);border:1px solid var(--border);background:#232f47;color:#e8ecf4}
-.cropFootRow button.save{background:linear-gradient(180deg,#e3b356,#c99334);color:#2a1d05;border-color:#a97c26;font-weight:700}
+.cropFootRow button.save{background:var(--gold-grad);color:#2a1d05;border-color:#a97c26;font-weight:700}
 .card .nm{font-family:var(--font-round);font-weight:700;line-height:1.15;margin-top:3px;white-space:nowrap;max-width:112px}
 .card .age{font-size:12.5px;opacity:.85;margin-top:2px;min-height:16px}
 .card .yrs{font-size:12px;font-weight:700;margin-top:auto;letter-spacing:.4px;white-space:nowrap;text-align:center;line-height:1.35}
@@ -110,9 +113,7 @@ button:active{transform:translateY(1px)}
 #empty h2{margin:0 0 10px;font-family:var(--font-round);font-size:26px;color:#f0c66d;letter-spacing:2px}
 #empty p{margin:0 0 18px;color:#c8d2e4;line-height:1.7;font-size:15px}
 #empty button{font-size:15px;padding:10px 26px;border-radius:var(--r-btn);min-height:var(--ctl-h)}
-#hintbar{display:flex;align-items:center;gap:8px;padding:6px 12px;background:#121a2a;border-top:1px solid #2a3650;font-size:12.5px;color:#93a3bd;z-index:30}
-#hintbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#hintbar .sp{flex:1}
+#empty .emptyHint{margin:16px 0 0;font-size:12.5px;color:#93a3bd;line-height:1.7}
 #undoBtn{position:absolute;right:12px;bottom:12px;z-index:25;background:rgba(31,43,68,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#f0c66d;border:1px solid var(--border);border-radius:var(--r-menu);padding:9px 18px;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.5);min-height:var(--ctl-h)}
 #undoBtn:disabled{opacity:.35;color:#93a3bd;cursor:default}
 /* 左下角縮放控制：「−｜左右拖曳進度條｜＋」一列常駐，拖曳即時縮放；
@@ -122,16 +123,12 @@ button:active{transform:translateY(1px)}
 .zoomRow button{min-width:38px;height:var(--ctl-h);border-radius:var(--r-btn);background:transparent;color:#e8ecf4;border:none;font-size:19px;padding:0 2px;flex:none}
 .zoomRow button:hover{background:#2b3a58}
 .zoomRow button:active{background:#33456a}
-#zoomSlider{-webkit-appearance:none;appearance:none;width:118px;height:var(--ctl-h);background:transparent;cursor:pointer;margin:0;flex:none;touch-action:none}
-#zoomSlider::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#3a4a6b}
-#zoomSlider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#e3b356,#c99334);border:2px solid #f6d488;margin-top:-9px;box-shadow:0 2px 8px rgba(0,0,0,.55)}
-#zoomSlider::-moz-range-track{height:6px;border-radius:3px;background:#3a4a6b}
-#zoomSlider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#d9a441;border:2px solid #f6d488;box-shadow:0 2px 8px rgba(0,0,0,.55)}
+#zoomSlider{width:118px;margin:0;flex:none}
 @media(min-width:640px){#zoomSlider{width:152px}}
 #toast{position:fixed;left:50%;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);background:#232f47;border:1px solid var(--border);color:#eef2fa;border-radius:var(--r-menu);padding:10px 14px;font-size:14.5px;box-shadow:0 12px 34px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.22s;z-index:90;display:flex;gap:12px;align-items:center;width:max-content;max-width:92vw}
 #toast button{white-space:nowrap;flex:none}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
-/* 下方狀態面板開啟時，提示改到上方顯示，不疊住面板文字（PDF／JSON 共用） */
+/* 下方狀態面板開啟時，提示改到上方顯示，不疊住面板文字（PDF／Excel 共用） */
 body.modalOpen #toast{bottom:auto;top:64px;transform:translateX(-50%) translateY(-20px)}
 body.modalOpen #toast.show{transform:translateX(-50%) translateY(0)}
 #toast button{background:none;border:none;color:#f0c66d;font-weight:700;font-size:15px;padding:6px 4px;min-height:36px}
@@ -205,7 +202,7 @@ input::placeholder,textarea::placeholder{color:#71809c}
 /* 顯示狀態下拉：正常／隱藏／淡化，非正常時金色標示 */
 #visSel{width:82px;flex:none;padding:9px 2px 9px 10px;font-weight:700;cursor:pointer;min-height:var(--ctl-h)}
 #visSel.on{background:#3a2f14;border-color:#d9a441;color:#f6d488}
-.footRow button.save{background:linear-gradient(180deg,#e3b356,#c99334);color:#2a1d05;border-color:#a97c26;font-weight:700;padding:10px 22px}
+.footRow button.save{background:var(--gold-grad);color:#2a1d05;border-color:#a97c26;font-weight:700;padding:10px 22px}
 #formErr{display:none;margin-top:10px;background:#3d1d22;border:1px solid #8a3a44;color:#ffb9c0;border-radius:var(--r-btn);padding:9px 12px;font-size:14px;line-height:1.55}
 #formErr button{margin-top:6px;background:#7a2323;color:#fff;border:none;border-radius:var(--r-item);padding:7px 12px;font-size:15px;min-height:36px}
 .modalTitle{font-size:18px;font-weight:700;margin:2px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--sep);color:#f0c66d}
@@ -216,23 +213,6 @@ input::placeholder,textarea::placeholder{color:#71809c}
 @media(prefers-reduced-motion:reduce){.busySpin{animation-duration:2.4s}}
 .pdfPreview{display:block;width:100%;max-height:56dvh;object-fit:contain;background:#101827;border:1px solid var(--border);border-radius:var(--r-btn);-webkit-touch-callout:default}
 .dlMeta{margin-top:10px;font-size:15px;line-height:1.7;color:#c8d2e4}
-/* 同頁上傳表單：直接在本頁彈窗填名字上傳，不嵌外部畫面、不跳頁 */
-.uploadHint{margin:0 0 12px;font-size:14.5px;line-height:1.65;color:#c8d2e4}
-.uploadField{margin:0 0 10px}
-.uploadField label{display:block;font-size:14px;color:#c8d2e4;margin:0 0 6px}
-.uploadField input{width:100%;box-sizing:border-box;min-height:44px;border-radius:var(--r-btn);border:1px solid var(--border);background:#141d2e;color:#e8ecf4;font-size:16px;padding:10px 12px;font-family:inherit}
-.uploadField input:focus{outline:none;border-color:#d9a441}
-.uploadBar{height:10px;border-radius:999px;background:#232f47;overflow:hidden;margin:12px 0 6px;display:none}
-.uploadBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c99334,#f0c66d);border-radius:999px;transition:width .25s}
-#upStatus{font-size:14.5px;line-height:1.65;color:#c8d2e4}
-#upStatus.err{color:#ffb9c0}
-#upStatus.ok{color:#9fe8b1;font-weight:700}
-#upDetail{font-size:12.5px;line-height:1.6;color:#8fa0bd;margin-top:6px;word-break:break-word}
-#upDetail:empty{display:none}
-.uploadFallback{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
-.uploadFallback.show{display:flex}
-.uploadFallback button{border-radius:var(--r-btn);padding:10px 13px;font-size:15px;min-height:var(--ctl-h);border:1px solid var(--border);background:#232f47;color:#e8ecf4;font-family:inherit}
-.uploadFallback button.primary{background:linear-gradient(180deg,#f0c66d,#d9a441);border-color:#d9a441;color:#2a1f05;font-weight:700}
 select{max-width:190px}
 @media(max-width:380px){
  /* 新增子女的另一位家長／新增配偶的狀態列在 360 寬本來就換第二行，
@@ -242,7 +222,6 @@ select{max-width:190px}
  #statusSeg button{flex:1}
  #zoomSlider{width:92px}
  .zoomRow button{min-width:34px}
- #hintbar{font-size:11.5px;padding:6px 10px}
 }
 @media(max-width:340px){
  /* 極窄寬度工具列分兩列：統計一行、按鈕一行，統計永不截斷 */
@@ -287,12 +266,8 @@ select{max-width:190px}
 <div id="topbar">
   <div id="stats"></div>
   <button class="tbtn" id="fitBtn">一覽圖</button>
-  <div class="menuWrap" id="dlWrap">
-    <button class="tbtn" id="downloadBtn" aria-haspopup="true">備份/還原 ▾</button>
-    <div class="dropdown" id="dlMenu"></div>
-  </div>
   <div class="menuWrap" id="menuWrap">
-    <button class="tbtn" id="menuBtn" aria-haspopup="true">更多 ▾</button>
+    <button class="tbtn" id="menuBtn" aria-haspopup="true">選單 ▾</button>
     <div class="dropdown" id="menu"></div>
   </div>
 </div>
@@ -302,13 +277,13 @@ select{max-width:190px}
     <h2>建立家譜</h2>
     <p>填第一代祖先，或先填自己</p>
     <button class="tbtn gold" id="firstBtn">＋ 填第一位</button>
+    <p class="emptyHint">點卡片編輯・連點兩下淡化<br>綠＋展開／紅−收合分支</p>
   </div></div>
   <div id="zoomCtl">
     <div class="zoomRow"><button id="zoomOut" aria-label="縮小">−</button><input type="range" id="zoomSlider" min="6" max="260" step="1" value="100" aria-label="縮放，左右拖曳調整"><button id="zoomIn" aria-label="放大">＋</button></div>
   </div>
   <button id="undoBtn" disabled>↩ 復原</button>
 </div>
-<div id="hintbar"><span>點卡片編輯・連點兩下淡化・綠＋展開／紅−收合</span></div>
 <div id="toast"><span id="toastMsg"></span><button id="toastUndo" style="display:none">復原</button></div>
 <div class="overlay" id="formOverlay"><div class="panel" id="formPanel"></div></div>
 <div class="overlay" id="modalOverlay"><div class="panel" id="modalPanel"></div></div>
@@ -325,6 +300,16 @@ select{max-width:190px}
 'use strict';
 /* ============ 資料 ============ */
 var LS_KEY='family-tree-v1';
+/* 常用 DOM 節點先抓一次，拖曳／縮放／重繪不再反覆 getElementById */
+function $id(id){return document.getElementById(id);}
+var $stage=$id('stage'),$world=$id('world'),$lines=$id('lines'),$cards=$id('cards'),
+  $stats=$id('stats'),$empty=$id('empty'),$zoomCtl=$id('zoomCtl'),
+  $zoomSlider=$id('zoomSlider'),$undoBtn=$id('undoBtn'),
+  $toast=$id('toast'),$toastMsg=$id('toastMsg'),$toastUndo=$id('toastUndo');
+/* 資料版本號：每次保存（save）或清除資料就 +1。
+   版面快取與重繪都以版本號判斷有無變動，不再把整棵家譜
+   （含照片）序列化成字串比對，資料沒變時重繪直接略過。 */
+var stateVer=0;
 var CARD_W=124,CARD_H=194,ROW_GAP=104,BLOCK_GAP=34,COUPLE_GAP=30;
 /* 連線走道層距：共同線帶與子女橫線帶各走各的高度，
    不同支線的平行線至少錯開這個距離（子女橫線 26px、共同線 20px），
@@ -341,30 +326,47 @@ function emptyState(){return {v:1,seq:1,people:{},collapsedChildren:{},collapsed
 var S=emptyState();
 var undoStack=[];
 function P(id){return S.people[id];}
-function allPeople(){return Object.keys(S.people).map(function(k){return S.people[k];});}
+/* 排版單次計算索引：computeLayout／computeVisible 期間先建好
+   「全部人／每人的子女／家庭分組」對照表，之後查詢都是 O(1)，
+   不再每查一次子女就掃全體（人多時是平方級）。索引只在單次
+   計算期間存在、算完即丟，資料被改動不會讀到舊索引。 */
+var _pass=null,EMPTY_ARR=[];
+function buildPass(){
+  var people=Object.keys(S.people).map(function(k){return S.people[k];});
+  var children={},map={},groups=[];
+  people.forEach(function(p){
+    p.parents.forEach(function(pid){
+      (children[pid]=children[pid]||[]).push(p);});
+    if(!p.parents.length)return;
+    var key=p.parents.slice().sort().join('|');
+    if(!map[key]){map[key]={key:key,parentIds:p.parents.slice(),children:[]};groups.push(map[key]);}
+    map[key].children.push(p);});
+  return {people:people,children:children,groups:groups};}
+function withPass(fn){
+  if(_pass)return fn();
+  _pass=buildPass();
+  try{return fn();}finally{_pass=null;}}
+function allPeople(){
+  return _pass?_pass.people
+    :Object.keys(S.people).map(function(k){return S.people[k];});}
 function newId(){return 'p'+(S.seq++);}
 function blankPerson(){return {id:newId(),name:'',gender:'',birth:{y:'',m:'',d:''},death:{y:'',m:'',d:''},deceased:false,note:'',photo:'',hidden:false,faded:false,parents:[],spouses:[],divorceFadeAck:false};}
-function childrenOf(id){return allPeople().filter(function(p){return p.parents.indexOf(id)>=0;});}
+function childrenOf(id){
+  return _pass?(_pass.children[id]||EMPTY_ARR)
+    :allPeople().filter(function(p){return p.parents.indexOf(id)>=0;});}
 function spouseLink(a,b){var p=P(a);if(!p)return null;for(var i=0;i<p.spouses.length;i++)if(p.spouses[i].id===b)return p.spouses[i];return null;}
 function linkSpouses(a,b,status){var la=spouseLink(a,b),lb=spouseLink(b,a);
   if(la)la.status=status;else P(a).spouses.push({id:b,status:status});
   if(lb)lb.status=status;else P(b).spouses.push({id:a,status:status});}
-function familyGroups(){var map={};
-  allPeople().forEach(function(p){if(!p.parents.length)return;
-    var key=p.parents.slice().sort().join('|');
-    if(!map[key])map[key]={key:key,parentIds:p.parents.slice(),children:[]};
-    map[key].children.push(p);});
-  return Object.keys(map).map(function(k){return map[k];});}
+function familyGroups(){
+  if(_pass)return _pass.groups;
+  return withPass(function(){return _pass.groups;});}
 function ancestorsOf(id){var out={},stack=(P(id)?P(id).parents.slice():[]);
   while(stack.length){var cur=stack.pop();if(out[cur]||!P(cur))continue;out[cur]=1;
     P(cur).parents.forEach(function(x){stack.push(x);});
     P(cur).spouses.forEach(function(s){if(!out[s.id]){out[s.id]=1;if(P(s.id))P(s.id).parents.forEach(function(x){stack.push(x);});}});}
   return out;}
-function descendantsOf(id){var out={},stack=childrenOf(id).map(function(c){return c.id;});
-  while(stack.length){var cur=stack.pop();if(out[cur]||!P(cur))continue;out[cur]=1;
-    childrenOf(cur).forEach(function(c){stack.push(c.id);});
-    P(cur).spouses.forEach(function(s){if(!out[s.id])out[s.id]=1;});}
-  return out;}
+
 /* 血緣子孫（不含配偶）：方向隔離的邊界計算用 */
 function bloodDescendantsOf(id){var out={},stack=childrenOf(id).map(function(c){return c.id;});
   while(stack.length){var cur=stack.pop();if(out[cur]||!P(cur))continue;out[cur]=1;
@@ -413,34 +415,36 @@ function autoDivorceFade(){
 
 /* ============ 保存 / 復原 ============ */
 var saveWarnedAt=0;
-function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){
-  /* 容量不足（照片多時）：提示改用 JSON 備份，不要默默遺失 */
+function save(){stateVer++;
+  try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){
+  /* 容量不足（照片多時）：提示改用 Excel 備份，不要默默遺失 */
   var now=Date.now();
   if(now-saveWarnedAt>15000){saveWarnedAt=now;
-    toast('瀏覽器儲存空間不足，資料可能存不下；請用「備份/還原」的 JSON 備份保存');}}}
+    toast('瀏覽器儲存空間不足，資料可能存不下；請用「選單」的 Excel 備份保存');}}}
 function snapshot(){return JSON.stringify(S);}
 function pushUndo(){undoStack.push(snapshot());if(undoStack.length>30)undoStack.shift();updateUndoBtn();}
 function commit(fn){pushUndo();
   try{fn();}catch(e){
     /* 真正回滾：以操作前快照還原，部分變更不保留 */
-    S=JSON.parse(undoStack.pop());updateUndoBtn();render();
+    S=JSON.parse(undoStack.pop());layoutCache=null;renderedVer=-1;updateUndoBtn();render();
     toast('操作失敗，已還原為操作前狀態');return false;}
   save();render();return true;}
 function doUndo(){if(!undoStack.length)return;S=JSON.parse(undoStack.pop());save();render();updateUndoBtn();toast('已復原');}
-function updateUndoBtn(){document.getElementById('undoBtn').disabled=!undoStack.length;}
+function updateUndoBtn(){$undoBtn.disabled=!undoStack.length;}
 var toastTimer=null;
-function toast(msg,showUndo){var t=document.getElementById('toast');
-  document.getElementById('toastMsg').textContent=msg;
-  document.getElementById('toastUndo').style.display=showUndo?'':'none';
-  t.classList.add('show');clearTimeout(toastTimer);
-  toastTimer=setTimeout(function(){t.classList.remove('show');},showUndo?5200:2600);}
+function toast(msg,showUndo){
+  $toastMsg.textContent=msg;
+  $toastUndo.style.display=showUndo?'':'none';
+  $toast.classList.add('show');clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){$toast.classList.remove('show');},showUndo?5200:2600);}
 
 /* ============ 可見性（隱藏／收合，上下方向隔離） ============
    下方開關（collapsedChildren）只遮該家庭子女往下的子樹；
    上方開關（collapsedAncestors）只遮該人往上的祖先。
    兩邊互不標記、互不遮蔽：收合祖先時配偶／子女／子孫照常顯示，
    收合子女時祖先照常顯示。 */
-function computeVisible(){
+function computeVisible(){return withPass(computeVisibleInner);}
+function computeVisibleInner(){
   var groups=familyGroups();
   var D={}; /* 子女收合遮蔽：只往下（子女、子孫與其配偶），不往配偶父母那邊蔓延 */
   groups.forEach(function(g){if(!S.collapsedChildren[g.key])return;
@@ -522,7 +526,7 @@ function assignGenerations(){
   });
   return gen;
 }
-var layoutCache=null,layoutCacheKey=null;
+var layoutCache=null,layoutCacheVer=-1;
 /* 多配偶區塊自動排序（通用機制，不寫死任何一家）：
    新增／編輯配偶、標記離婚或再婚、新增各組孩子後，每次排版都依此重排：
    現任夫妻相鄰置中、前配偶排在該人另一側外邊（不得插在現任夫妻之間，
@@ -634,16 +638,15 @@ function orderSpouseBlock(members,cv,famList){
   return best||members;
 }
 function computeLayout(){
-  var cacheKey=null;
-  /* 照片 base64 很長，快取鍵只取長度與頭尾片段，避免每次重繪都整串比對 */
-  try{cacheKey=JSON.stringify(S,function(k,v){
-    return k==='photo'&&v?'p'+v.length+':'+v.slice(30,46)+v.slice(-16):v;});}catch(e){}
-  if(layoutCache&&cacheKey&&cacheKey===layoutCacheKey)return layoutCache;
+  if(layoutCache&&layoutCacheVer===stateVer)return layoutCache;
+  return withPass(computeLayoutInner);}
+function computeLayoutInner(){
+  var cacheKey=stateVer;
   var cv=computeVisible();
   var gen=assignGenerations();
   var visPeople=allPeople().filter(function(p){return cv.vis[p.id];});
   var pos={};
-  if(!visPeople.length){layoutCache={pos:pos,gen:gen,cv:cv,bounds:{x:0,y:0,w:10,h:10},segments:[],badges:[],arrows:[],corners:[],genRows:[]};layoutCacheKey=cacheKey;return layoutCache;}
+  if(!visPeople.length){layoutCache={pos:pos,gen:gen,cv:cv,bounds:{x:0,y:0,w:10,h:10},segments:[],badges:[],arrows:[],corners:[],genRows:[]};layoutCacheVer=cacheKey;return layoutCache;}
   /* 配偶區塊 */
   var parentUF={};
   function find(x){while(parentUF[x]!==x){parentUF[x]=parentUF[parentUF[x]];x=parentUF[x];}return x;}
@@ -932,19 +935,33 @@ function computeLayout(){
   /* 重心排序：子女列依父母共同線位置、父母列依子女群位置靠攏；
      同一支線的兄弟姊妹用同一個重心值，自然排在一起不被別支插入，
      且相對順序以約束固定（出生／建立順序不亂跳）。 */
+  /* 每區塊所屬家庭先建對照表：重心排序每輪每區塊都查，
+     不再每次掃全部家庭（結果與逐一掃描完全相同） */
+  var blockChildFams={},blockParentFams={},competingById={};
+  families.forEach(function(f){
+    var seenC={},seenP={};
+    f.children.forEach(function(c){
+      var cb=blockOf[c.id];
+      if(!seenC[cb.idx]){seenC[cb.idx]=1;
+        (blockChildFams[cb.idx]=blockChildFams[cb.idx]||[]).push(f);}
+      if(!(c.id in competingById))
+        competingById[c.id]=!!(c.spouses&&c.spouses.some(function(sp){
+          return cv.vis[sp.id]&&P(sp.id)&&P(sp.id).parents.some(function(pid){
+            return cv.vis[pid];});}));});
+    f.parents.forEach(function(id){
+      var pb=blockOf[id];
+      if(pb&&!seenP[pb.idx]){seenP[pb.idx]=1;
+        (blockParentFams[pb.idx]=blockParentFams[pb.idx]||[]).push(f);}});});
   function barycenterKey(b,dir){
     var sum=0,count=0;
-    families.forEach(function(f){
+    var list=(dir==='down'?blockChildFams: blockParentFams)[b.idx]||[];
+    list.forEach(function(f){
       if(dir==='down'){
-        var isChild=f.children.some(function(c){return blockOf[c.id]===b;});
-        if(isChild){
-          sum+=f.parents.reduce(function(s,id){return s+anchorX(id);},0)/f.parents.length;
-          count++;}
+        sum+=f.parents.reduce(function(s,id){return s+anchorX(id);},0)/f.parents.length;
+        count++;
       }else{
-        var isParent=f.parents.some(function(id){return blockOf[id]===b;});
-        if(isParent){
-          sum+=f.children.reduce(function(s,c){return s+anchorX(c.id);},0);
-          count+=f.children.length;}
+        sum+=f.children.reduce(function(s,c){return s+anchorX(c.id);},0);
+        count+=f.children.length;
       }});
     return count?sum/count:b.cx;
   }
@@ -974,13 +991,17 @@ function computeLayout(){
      孤立孩子遠離父母才會 excess 很大。評分與搬移搜尋共用此判斷，
      統一避免長橫線／孤立遠置，不針對單一位置特例處理。 */
   function famExcess(f,tx,childXs){
-    var seen={},cbs=[];
-    f.children.forEach(function(c){
-      var b=blockOf[c.id];
-      if(!seen[b.idx]){seen[b.idx]=1;cbs.push(b);}});
-    var totalW=cbs.reduce(function(s,b){return s+b.w;},0)+
-      Math.max(0,cbs.length-1)*BLOCK_GAP;
-    var expected=cbs.length>1?totalW-(cbs[0].w+cbs[cbs.length-1].w)/2:0;
+    /* 合理跨距只跟家庭結構有關、與目前座標無關，算一次存著重用 */
+    if(f._expected==null){
+      var seen={},cbs=[];
+      f.children.forEach(function(c){
+        var b=blockOf[c.id];
+        if(!seen[b.idx]){seen[b.idx]=1;cbs.push(b);}});
+      f._childBlockIdxs=cbs.map(function(b){return b.idx;});
+      var totalW=cbs.reduce(function(s,b){return s+b.w;},0)+
+        Math.max(0,cbs.length-1)*BLOCK_GAP;
+      f._expected=cbs.length>1?totalW-(cbs[0].w+cbs[cbs.length-1].w)/2:0;}
+    var expected=f._expected;
     var kidL=Math.min.apply(null,childXs),kidR=Math.max.apply(null,childXs);
     var excess=Math.max(0,(kidR-kidL)-expected);
     var trunkOutside=Math.max(0,kidL-tx,tx-kidR);
@@ -1012,6 +1033,8 @@ function computeLayout(){
       var info={fam:f,tx:tx,childXs:childXs,
         l:Math.min.apply(null,childXs.concat([tx])),
         r:Math.max.apply(null,childXs.concat([tx]))};
+      info.childIdSet={};
+      f.children.forEach(function(c){info.childIdSet[c.id]=1;});
       famInfo.push(info);
       /* 拉長懲罰只罰超出合理跨距的部分（見 famExcess），
          且隨拉長程度平方加重，讓搜尋優先把被拆散的
@@ -1025,9 +1048,7 @@ function computeLayout(){
         var d=Math.min(Math.abs(tx-childXs[i]),260);
         /* 子女的配偶也有可見父母時，兩組父母同時往同一區塊接線：
            主幹越貼近自己子女，兩條線越不交纏（配偶父母對齊配偶） */
-        var competing=c.spouses&&c.spouses.some(function(s){
-          return cv.vis[s.id]&&P(s.id)&&P(s.id).parents.some(function(pid){
-            return cv.vis[pid];});});
+        var competing=competingById[c.id];
         if(competing)lanePenalty+=d*d*0.85;
         else if(f.children.length===1)lanePenalty+=d*d*0.5;});
     });
@@ -1035,10 +1056,7 @@ function computeLayout(){
        子女橫線就得跨過別支垂線；插一塊罰一塊，讓直系子孫成塊、
        旁系整支排在旁邊（配偶在同一區塊內，不受影響）。 */
     families.forEach(function(f){
-      var seen={},positions=[];
-      f.children.forEach(function(c){
-        var b=blockOf[c.id];
-        if(!seen[b.idx]){seen[b.idx]=1;positions.push(posInRow[b.idx]);}});
+      var positions=(f._childBlockIdxs||[]).map(function(idx){return posInRow[idx];});
       if(positions.length<2)return;
       var intervening=(Math.max.apply(null,positions)-
         Math.min.apply(null,positions)+1)-positions.length;
@@ -1049,7 +1067,7 @@ function computeLayout(){
       if(A.fam.gen!==B.fam.gen)continue;
       if(B.tx>A.l+4&&B.tx<A.r-4)lanePenalty+=50000;
       B.fam.children.forEach(function(c,k){
-        if(A.fam.children.indexOf(c)>=0)return;
+        if(A.childIdSet[c.id])return;
         if(B.childXs[k]>A.l+4&&B.childXs[k]<A.r-4)lanePenalty+=25000;});
     }
     return layoutObjective()+0.02*w*w+viol*1000000+lanePenalty;}
@@ -1096,7 +1114,7 @@ function computeLayout(){
     {
       var siblingPairSet={};
       siblingPairs.forEach(function(pr){siblingPairSet[pr[0].idx+'_'+pr[1].idx]=1;});
-      var curObj=layoutScore();
+      var curObj=layoutScore(),savedCx=new Array(blocks.length);
       for(var pass=0;pass<(blocks.length<=90?10:4);pass++){
         var improved=false;
         var genOrder=pass%2?genList.slice().reverse():genList;
@@ -1108,7 +1126,7 @@ function computeLayout(){
           idxs.forEach(function(i){
             var a=row[i],b=row[i+1];
             if(!a||!b||siblingPairSet[a.idx+'_'+b.idx])return;
-            var savedCx=blocks.map(function(x){return x.cx;});
+            blocks.forEach(function(x,j){savedCx[j]=x.cx;});
             row[i]=b;row[i+1]=a;projectRow(row);
             assignCoordinates();
             var obj=layoutScore();
@@ -1432,7 +1450,7 @@ function computeLayout(){
       var bottom=i===genList.length-1?bounds.y+bounds.h
         :(rowY[g]+CARD_H+rowY[genList[i+1]])/2;
       return {gen:g,y:rowY[g]+CARD_H/2,top:top,bottom:bottom};})};
-  layoutCacheKey=cacheKey;
+  layoutCacheVer=cacheKey;
   return layoutCache;
 }
 /* ============ 連線規劃（畫面與匯出共用） ============ */
@@ -1805,11 +1823,13 @@ function genBandColor(g){
 
 /* ============ 繪製 ============ */
 var view={x:0,y:0,scale:1};
+var renderedVer=-1;
 function render(){
+  /* 資料沒變（視窗縮放、字體載入完成）不重建整棵樹的 DOM，
+     只同步復原鍵狀態；畫面位置由 applyView 的 transform 處理 */
+  if(renderedVer===stateVer&&layoutCache){updateUndoBtn();return;}
   var L=computeLayout();
-  var world=document.getElementById('world');
-  var svg=document.getElementById('lines');
-  var cards=document.getElementById('cards');
+  var world=$world,svg=$lines,cards=$cards;
   var b=L.bounds;
   world.style.width=b.w+'px';world.style.height=b.h+'px';
   svg.setAttribute('width',b.w);svg.setAttribute('height',b.h);
@@ -1842,13 +1862,13 @@ function render(){
   var ch='';
   L.genRows.forEach(function(r){
     ch+='<div class="genLabel" style="left:-16px;top:'+r.y+'px">'+genName(r.gen)+'</div>';});
-  Object.keys(L.pos).forEach(function(id){var p=P(id),po=L.pos[id];
+  Object.keys(L.pos).forEach(function(id){var p=P(id),po=L.pos[id],dl=dateLines(p);
     ch+='<div class="card '+(p.gender==='m'?'m':p.gender==='f'?'f':'u')+(p.faded?' faded':'')+'" data-id="'+id+'" tabindex="0" role="button" aria-label="'+esc(p.name)+'" style="left:'+po.x+'px;top:'+po.y+'px">'
       +(p.deceased?'<div class="ribbon"></div>':'')
       +(p.photo?'<img class="avatar" src="'+esc(p.photo)+'" alt="">':avatarSVG(p.gender))
       +'<div class="nm" style="font-size:'+nameFontSize(p.name)+'px">'+esc(p.name||'（未命名）')+'</div>'
       +'<div class="age">'+esc(ageText(p))+'</div>'
-      +'<div class="yrs"><span class="yrsDate">'+esc(dateLines(p)[0])+'</span><span class="yrsSep">|</span><span class="yrsDate">'+esc(dateLines(p)[1])+'</span></div></div>';});
+      +'<div class="yrs"><span class="yrsDate">'+esc(dl[0])+'</span><span class="yrsSep">|</span><span class="yrsDate">'+esc(dl[1])+'</span></div></div>';});
   L.arrows.forEach(function(a,i){
     /* 展開中＝紅−（點了收合）；收合中／家人遭隱藏＝綠＋（點了展開／顯示回來） */
     var expanded=a.dir==='up';
@@ -1857,41 +1877,44 @@ function render(){
     ch+='<button class="arrowBtn" data-arrow="'+i+'" aria-label="'+label+'" style="left:'+a.x+'px;top:'+a.y+'px"><span class="dot '+(expanded?'minus':'plus')+'" style="border-color:'+a.color+'">'+sym+'</span></button>';});
   cards.innerHTML=ch;
   applyView();
-  var total=allPeople().length;
-  var hidden=allPeople().filter(function(p){return p.hidden;}).length;
-  var faded=allPeople().filter(function(p){return p.faded&&!p.hidden;}).length;
-  var gens=total?Math.max.apply(null,allPeople().map(function(p){return L.gen[p.id];}))+1:0;
+  var people=allPeople(),total=people.length,hidden=0,faded=0,gens=0;
+  people.forEach(function(p){
+    if(p.hidden)hidden++;else if(p.faded)faded++;
+    if(L.gen[p.id]>=gens)gens=L.gen[p.id]+1;});
   var subParts=[];
   if(hidden)subParts.push('隱藏 '+hidden);
   if(faded)subParts.push('淡化 '+faded);
   if(L.cv.collapsedCount)subParts.push('收合 '+L.cv.collapsedCount);
-  var statsEl=document.getElementById('stats');
-  statsEl.innerHTML=total?
+  $stats.innerHTML=total?
     '共 <b>'+total+'</b> 人・'+gens+' 代'
     +(subParts.length?'<span class="stSub">'+subParts.join('・')+' ›</span>':''):'';
-  statsEl.classList.toggle('hasHidden',subParts.length>0);
-  statsEl.title=subParts.length?'點一下全部展開顯示，找回隱藏／收合的人':'';
-  document.getElementById('empty').style.display=total?'none':'flex';
+  $stats.classList.toggle('hasHidden',subParts.length>0);
+  $stats.title=subParts.length?'點一下全部展開顯示，找回隱藏／收合的人':'';
+  $empty.style.display=total?'none':'flex';
   /* 空家譜不顯示縮放條；復原鍵只在有可復原步驟時出現（清除後救回用） */
-  document.getElementById('zoomCtl').style.display=total?'':'none';
-  document.getElementById('undoBtn').style.display=(total||undoStack.length)?'':'none';
+  $zoomCtl.style.display=total?'':'none';
+  $undoBtn.style.display=(total||undoStack.length)?'':'none';
+  renderedVer=stateVer;
   updateUndoBtn();
 }
 function applyView(){
-  document.getElementById('world').style.transform='translate('+view.x+'px,'+view.y+'px) scale('+view.scale+')';
+  $world.style.transform='translate('+view.x+'px,'+view.y+'px) scale('+view.scale+')';
   syncZoomSlider();}
+/* 拖曳／雙指縮放時 pointermove 很密集，合併到每幀更新一次畫面 */
+var viewRaf=0;
+function scheduleView(){
+  if(viewRaf)return;
+  viewRaf=requestAnimationFrame(function(){viewRaf=0;applyView();});}
 /* 所有縮放路徑（−／＋、雙指、滾輪、一覽圖、滑桿）都經 applyView，
    這裡同步左下角滑桿位置 */
 function syncZoomSlider(){
-  var slider=document.getElementById('zoomSlider');
-  if(slider&&document.activeElement!==slider)
-    slider.value=Math.max(6,Math.min(260,Math.round(view.scale*100)));}
+  if(document.activeElement!==$zoomSlider)
+    $zoomSlider.value=Math.max(6,Math.min(260,Math.round(view.scale*100)));}
 /* 以畫面中心縮放到指定比例（0.5＝50%） */
 function setZoomScale(ns){
-  var stage=document.getElementById('stage');
-  zoomAt(stage.clientWidth/2,stage.clientHeight/2,ns/view.scale);}
+  zoomAt($stage.clientWidth/2,$stage.clientHeight/2,ns/view.scale);}
 function fitView(){
-  var stage=document.getElementById('stage'),L=layoutCache||computeLayout(),b=L.bounds;
+  var stage=$stage,L=layoutCache||computeLayout(),b=L.bounds;
   if(!allPeople().length){view={x:0,y:0,scale:1};applyView();return;}
   var sw=stage.clientWidth,sh=stage.clientHeight;
   /* 底部留縮放條／復原鍵的高度，一覽圖時最下排卡片與世代字不被浮動鍵蓋住 */
@@ -2695,7 +2718,7 @@ function toggleFadePerson(id){
 
 /* ============ 畫面互動 ============ */
 (function(){
-  var stage=document.getElementById('stage');
+  var stage=$stage;
   var pointers={},panStart=null,pinchStart=null,moved=false,downCard=null,downTime=0;
   var tapTimer=null,lastTapCard=null;
   stage.addEventListener('pointerdown',function(e){
@@ -2724,11 +2747,11 @@ function toggleFadePerson(id){
       var k=ns/pinchStart.scale;
       var cx=pinchStart.cx-rect.left,cy=pinchStart.cy-rect.top;
       view.x=cx-(cx-pinchStart.vx)*k;view.y=cy-(cy-pinchStart.vy)*k;view.scale=ns;
-      applyView();moved=true;return;}
+      scheduleView();moved=true;return;}
     if(panStart){
       var dx=e.clientX-panStart.x,dy=e.clientY-panStart.y;
       if(Math.hypot(dx,dy)>7){moved=true;stage.classList.add('dragging');}
-      if(moved){view.x=panStart.vx+dx;view.y=panStart.vy+dy;applyView();}}
+      if(moved){view.x=panStart.vx+dx;view.y=panStart.vy+dy;scheduleView();}}
   });
   function endPointer(e){
     /* 縮放控制／復原鍵上的點擊不算點空白，快速連點 −／＋
@@ -2821,7 +2844,7 @@ function showModal(title,bodyHTML,buttons){
     row.appendChild(btn);});
   document.getElementById('modalOverlay').classList.add('open');
   document.body.classList.add('modalOpen');}
-/* 下載狀態面板（PDF／JSON 共用）：點擊立即在下方顯示「產生中」，
+/* 下載狀態面板（PDF／Excel 共用）：點擊立即在下方顯示「產生中」，
    完成／失敗再換成結果面板，不要讓使用者以為沒反應 */
 function showBusyModal(title,msg,msgId){
   showModal(title,'<div class="busySpin"></div><div id="'+msgId+'" style="text-align:center">'+esc(msg)+'</div>',[{label:'關閉'}]);}
@@ -2835,8 +2858,8 @@ function fileSizeText(size){
 function downloadBlobUrl(url,filename){
   var a=document.createElement('a');a.href=url;a.download=filename;a.rel='noopener';
   document.body.appendChild(a);a.click();a.remove();}
-/* PDF／JSON 下載檔名統一：家譜＋月＋日＋時＋分，
-   如「家譜1223_0756.pdf」／「家譜1223_0756.json」（月日時分各補零兩位）。 */
+/* PDF／Excel 下載檔名統一：家譜＋月＋日＋時＋分，
+   如「家譜1223_0756.pdf」／「家譜1223_0756.xlsx」（月日時分各補零兩位）。 */
 function exportFilename(ext){
   var d=new Date();
   function p(n){return (n<10?'0':'')+n;}
@@ -3063,7 +3086,7 @@ async function exportPDF(){
   pdfBusy=false;
   if(!jpeg||!canvas){
     showModal('PDF 產生失敗',
-      '這台裝置暫時產生不出 PDF（可能是圖太大或記憶體不足）。\n可以收合一些分支讓圖變小後再試，或先用「JSON 備份」保存資料。',
+      '這台裝置暫時產生不出 PDF（可能是圖太大或記憶體不足）。\n可以收合一些分支讓圖變小後再試，或先用「Excel 備份」保存資料。',
       [{label:'關閉'},{label:'再試一次',primary:true,keep:true,fn:function(){exportPDF();}}]);
     return;}
   var blob=buildPdfBlob(jpeg,canvas.width,canvas.height);
@@ -3101,7 +3124,7 @@ function applyImportedState(st,sourceLabel){
     showModal('匯入還原','檔案裡有 '+count+' 人。匯入後會取代目前的家譜（可用「復原」救回）。確定匯入嗎？',
       [{label:'取消'},{label:'確定匯入',primary:true,fn:doApply}]);
   }else doApply();}
-/* ============ 更多選單 ============ */
+/* ============ 選單 ============ */
 function showAllConfirm(){
   var hidden=allPeople().filter(function(p){return p.hidden;}).length;
   var faded=allPeople().filter(function(p){return p.faded;}).length;
@@ -3115,358 +3138,598 @@ function showAllConfirm(){
         allPeople().forEach(function(p){p.hidden=false;p.faded=false;
           if(p.spouses.some(function(s){return s.status==='divorced';}))p.divorceFadeAck=true;});});
       fitView();toast('已全部展開顯示',true);}}]);}
-var jsonBusy=false,jsonDownloadUrl='';
-async function exportJSON(){
+/* ============ Excel 備份（含照片）：不靠外部函式庫，單檔離線也能存／讀 ============
+   存檔：真正的 .xlsx（ZIP+XML）。第一張表「家譜」每人一列、照片嵌入照片欄，
+   關係以編號欄保存（父母編號／配偶編號：狀態），第二張表「還原設定」保存
+   下一編號與收合狀態。讀取時依表頭欄名解析（欄位順序可調），照片依所在列
+   對回該人；Excel 重新存檔過的檔案（deflate 壓縮、sharedStrings）也讀得回。 */
+var XLSX_MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+function xmlEsc(s){return String(s==null?'':s)
+  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+  .replace(/"/g,'&quot;').replace(/'/g,'&apos;')
+  .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g,'');}
+function xmlUnesc(s){return String(s==null?'':s)
+  .replace(/&#x([0-9a-fA-F]+);/g,function(m,h){return String.fromCodePoint(parseInt(h,16));})
+  .replace(/&#(\d+);/g,function(m,d){return String.fromCodePoint(parseInt(d,10));})
+  .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"')
+  .replace(/&apos;/g,"'").replace(/&amp;/g,'&');}
+var CRC_TABLE=null;
+function crc32(bytes){
+  if(!CRC_TABLE){CRC_TABLE=[];for(var n=0;n<256;n++){var c=n;
+    for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);
+    CRC_TABLE[n]=c>>>0;}}
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++)crc=CRC_TABLE[(crc^bytes[i])&255]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;}
+function utf8Bytes(str){return new TextEncoder().encode(str);}
+/* ZIP（store 不壓縮）：照片本身已是 JPEG/PNG，XML 不大，不壓縮換取相容與速度 */
+function zipStore(files){
+  var chunks=[],central=[],offset=0;
+  var now=new Date();
+  var dosTime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((now.getSeconds()>>1)&31);
+  var dosDate=(((Math.max(1980,now.getFullYear())-1980)&127)<<9)
+    |(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
+  function u16(v){return [v&255,(v>>8)&255];}
+  function u32(v){return [v&255,(v>>8)&255,(v>>16)&255,(v>>24)&255];}
+  files.forEach(function(f){
+    var name=utf8Bytes(f.name),data=f.data,crc=crc32(data);
+    var local=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(dosTime),u16(dosDate),
+      u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0));
+    chunks.push(new Uint8Array(local),name,data);
+    var cen=[].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(dosTime),u16(dosDate),
+      u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),
+      u32(0),u32(offset));
+    central.push(new Uint8Array(cen),name);
+    offset+=local.length+name.length+data.length;});
+  var centralSize=central.reduce(function(s,c){return s+c.length;},0);
+  var end=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),
+    u16(files.length),u32(centralSize),u32(offset),u16(0)));
+  var total=offset+centralSize+end.length,out=new Uint8Array(total),pos=0;
+  chunks.concat(central,[end]).forEach(function(c){out.set(c,pos);pos+=c.length;});
+  return out;}
+/* DEFLATE 解壓（讀 Excel 重新存檔過的 .xlsx 用；stored／fixed／dynamic 三種區塊） */
+function inflateRaw(data){
+  var pos=0,bitBuf=0,bitCnt=0,out=[];
+  function bits(n){while(bitCnt<n){if(pos>=data.length)throw new Error('inflate-eof');
+      bitBuf|=data[pos++]<<bitCnt;bitCnt+=8;}
+    var v=n?bitBuf&((1<<n)-1):0;bitBuf>>>=n;bitCnt-=n;return v;}
+  function buildHuff(lengths){
+    var counts=new Array(16).fill(0);
+    lengths.forEach(function(l){counts[l]++;});
+    counts[0]=0;
+    var offs=new Array(16).fill(0);
+    for(var i=1;i<16;i++)offs[i]=offs[i-1]+counts[i-1];
+    var symbols=new Array(lengths.length);
+    lengths.forEach(function(l,sym){if(l)symbols[offs[l]++]=sym;});
+    return {counts:counts,symbols:symbols};}
+  function decode(h){
+    var code=0,first=0,index=0;
+    for(var len=1;len<=15;len++){
+      code|=bits(1);var count=h.counts[len];
+      if(code-first<count)return h.symbols[index+(code-first)];
+      index+=count;first=(first+count)<<1;code<<=1;}
+    throw new Error('inflate-bad-code');}
+  var LEN_BASE=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+  var LEN_EXT=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+  var DIST_BASE=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+  var DIST_EXT=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+  var CLEN_ORDER=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+  var finalBlock=0;
+  while(!finalBlock){
+    finalBlock=bits(1);var type=bits(2);
+    if(type===0){
+      bitBuf=0;bitCnt=0;
+      var len=data[pos]|(data[pos+1]<<8);pos+=4;
+      for(var i=0;i<len;i++)out.push(data[pos++]);
+      continue;}
+    var litH,distH;
+    if(type===1){
+      var ll=new Array(288),dd=new Array(32);
+      for(var a=0;a<288;a++)ll[a]=a<144?8:(a<256?9:(a<280?7:8));
+      for(var b=0;b<32;b++)dd[b]=5;
+      litH=buildHuff(ll);distH=buildHuff(dd);
+    }else if(type===2){
+      var hlit=bits(5)+257,hdist=bits(5)+1,hclen=bits(4)+4;
+      var clen=new Array(19).fill(0);
+      for(var c=0;c<hclen;c++)clen[CLEN_ORDER[c]]=bits(3);
+      var clH=buildHuff(clen);
+      var lengths=new Array(hlit+hdist).fill(0),idx=0;
+      while(idx<lengths.length){
+        var sym=decode(clH);
+        if(sym<16)lengths[idx++]=sym;
+        else if(sym===16){var prev=lengths[idx-1],rep=3+bits(2);
+          while(rep--)lengths[idx++]=prev;}
+        else if(sym===17){var rep17=3+bits(3);while(rep17--)lengths[idx++]=0;}
+        else{var rep18=11+bits(7);while(rep18--)lengths[idx++]=0;}}
+      litH=buildHuff(lengths.slice(0,hlit));
+      distH=buildHuff(lengths.slice(hlit));
+    }else throw new Error('inflate-bad-type');
+    while(true){
+      var s=decode(litH);
+      if(s<256)out.push(s);
+      else if(s===256)break;
+      else{
+        var li=s-257;
+        var length=LEN_BASE[li]+bits(LEN_EXT[li]);
+        var ds=decode(distH);
+        var dist=DIST_BASE[ds]+bits(DIST_EXT[ds]);
+        var start=out.length-dist;
+        if(start<0)throw new Error('inflate-bad-dist');
+        for(var k=0;k<length;k++)out.push(out[start+k]);}}}
+  return new Uint8Array(out);}
+/* ZIP 讀取：依中央目錄解出每個檔案（store／deflate） */
+function unzipEntries(bytes){
+  function u16(o){return bytes[o]|(bytes[o+1]<<8);}
+  function u32(o){return (bytes[o]|(bytes[o+1]<<8)|(bytes[o+2]<<16)|(bytes[o+3]<<24))>>>0;}
+  var eocd=-1;
+  for(var i=bytes.length-22;i>=Math.max(0,bytes.length-66000);i--){
+    if(u32(i)===0x06054b50){eocd=i;break;}}
+  if(eocd<0)throw new Error('not-zip');
+  var count=u16(eocd+10),cdOff=u32(eocd+16),entries={},p=cdOff;
+  var decoder=new TextDecoder('utf-8');
+  for(var n=0;n<count;n++){
+    if(u32(p)!==0x02014b50)break;
+    var method=u16(p+10),compSize=u32(p+20);
+    var nameLen=u16(p+28),extraLen=u16(p+30),commentLen=u16(p+32);
+    var localOff=u32(p+42);
+    var name=decoder.decode(bytes.subarray(p+46,p+46+nameLen));
+    var lNameLen=u16(localOff+26),lExtraLen=u16(localOff+28);
+    var dataStart=localOff+30+lNameLen+lExtraLen;
+    var comp=bytes.subarray(dataStart,dataStart+compSize);
+    if(method===0)entries[name]=new Uint8Array(comp);
+    else if(method===8)entries[name]=inflateRaw(comp);
+    else throw new Error('zip-method-'+method);
+    p+=46+nameLen+extraLen+commentLen;}
+  return entries;}
+function dataUrlParts(url){
+  var m=/^data:image\/(jpeg|png|gif|webp);base64,([\s\S]*)$/.exec(url||'');
+  if(!m)return null;
+  var bin=atob(m[2]),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return {kind:m[1],bytes:bytes};}
+function bytesToDataUrl(bytes,mime){
+  var bin='',CH=0x8000;
+  for(var i=0;i<bytes.length;i+=CH)
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
+  return 'data:'+mime+';base64,'+btoa(bin);}
+/* 照片轉 Excel 內嵌圖：JPEG/PNG/GIF 直接嵌入；WebP 轉 JPEG（舊版 Excel 不支援 WebP） */
+function photoToExcelImage(photo){
+  var parts=dataUrlParts(photo);
+  if(!parts)return Promise.resolve(null);
+  if(parts.kind!=='webp')
+    return Promise.resolve({bytes:parts.bytes,ext:parts.kind==='jpeg'?'jpg':parts.kind});
+  return new Promise(function(resolve){
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var canvas=document.createElement('canvas');
+        canvas.width=img.naturalWidth||256;canvas.height=img.naturalHeight||256;
+        var ctx=canvas.getContext('2d');
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(img,0,0);
+        var url=canvas.toDataURL('image/jpeg',0.9);
+        var p2=dataUrlParts(url);
+        resolve(p2?{bytes:p2.bytes,ext:'jpg'}:null);
+      }catch(e){resolve(null);}};
+    img.onerror=function(){resolve(null);};
+    img.src=photo;});}
+var EXCEL_HEADERS=['照片','編號','姓名','世代（參考）','性別','出生年','出生月','出生日',
+  '已故','身故年','身故月','身故日','父母編號','父母姓名（參考）',
+  '配偶編號：狀態','配偶姓名（參考）','顯示','備註','離婚淡化確認'];
+var EXCEL_WIDTHS=[12,11,16,11,8,10,9,9,8,10,9,9,16,20,24,20,10,34,13];
+function excelCell(col,row,value,style){
+  var ref=colLetter(col)+row;
+  if(value==null||value==='')
+    return '<c r="'+ref+'"'+(style?' s="'+style+'"':'')+'/>';
+  if(typeof value==='number')
+    return '<c r="'+ref+'"'+(style?' s="'+style+'"':'')+'><v>'+value+'</v></c>';
+  return '<c r="'+ref+'" t="inlineStr"'+(style?' s="'+style+'"':'')
+    +'><is><t xml:space="preserve">'+xmlEsc(value)+'</t></is></c>';}
+function colLetter(col){var s='';col++;
+  while(col>0){var m=(col-1)%26;s=String.fromCharCode(65+m)+s;col=(col-m-1)/26;}
+  return s;}
+function colIndex(letters){var n=0;
+  for(var i=0;i<letters.length;i++)n=n*26+(letters.charCodeAt(i)-64);
+  return n-1;}
+async function buildExcelBytes(){
+  var people=allPeople();
+  var gen={};try{gen=assignGenerations();}catch(e){}
+  var statusText={married:'結婚',divorced:'離婚',ming:'冥婚'};
+  function nameOf(id){var p=P(id);return p?p.name:id;}
+  function numOrBlank(v){var n=parseInt(v,10);return isNaN(n)?'':n;}
+  var images=[]; /* {row(0-based),bytes,ext,name} */
+  for(var i=0;i<people.length;i++){
+    if(people[i].photo){
+      var img=await photoToExcelImage(people[i].photo);
+      if(img)images.push({row:i+1,bytes:img.bytes,ext:img.ext,name:people[i].name});}}
+  var rowsXml=[];
+  rowsXml.push('<row r="1" ht="30" customHeight="1">'
+    +EXCEL_HEADERS.map(function(h,c){return excelCell(c,1,h,1);}).join('')+'</row>');
+  people.forEach(function(p,i){
+    var r=i+2;
+    var vals=['',p.id,p.name,(gen[p.id]!=null?gen[p.id]+1:''),
+      p.gender==='m'?'男':p.gender==='f'?'女':'',
+      numOrBlank(p.birth&&p.birth.y),numOrBlank(p.birth&&p.birth.m),numOrBlank(p.birth&&p.birth.d),
+      p.deceased?'是':'否',
+      numOrBlank(p.death&&p.death.y),numOrBlank(p.death&&p.death.m),numOrBlank(p.death&&p.death.d),
+      (p.parents||[]).join(','),
+      (p.parents||[]).map(nameOf).join('、'),
+      (p.spouses||[]).map(function(s){return s.id+':'+(statusText[s.status]||'結婚');}).join(';'),
+      (p.spouses||[]).map(function(s){return nameOf(s.id);}).join('、'),
+      p.hidden?'隱藏':p.faded?'淡化':'正常',
+      p.note||'',p.divorceFadeAck?'是':'否'];
+    var cells=vals.map(function(v,c){
+      var style=(c===2||c===13||c===15||c===17)?4:3;
+      if(c===17)style=4;
+      return excelCell(c,r,v,style);}).join('');
+    rowsXml.push('<row r="'+r+'" ht="54" customHeight="1">'+cells+'</row>');});
+  var colsXml=EXCEL_WIDTHS.map(function(w,c){
+    return '<col min="'+(c+1)+'" max="'+(c+1)+'" width="'+w+'" customWidth="1"'
+      +(c===18?' hidden="1"':'')+'/>';}).join('');
+  var lastCol=colLetter(EXCEL_HEADERS.length-1);
+  var sheet1='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+    +'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+    +' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+    +'<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>'
+    +'<dimension ref="A1:'+lastCol+(people.length+1)+'"/>'
+    +'<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+    +'<sheetFormatPr defaultRowHeight="18"/>'
+    +'<cols>'+colsXml+'</cols>'
+    +'<sheetData>'+rowsXml.join('')+'</sheetData>'
+    +'<autoFilter ref="A1:'+lastCol+(people.length+1)+'"/>'
+    +'<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>'
+    +(images.length?'<drawing r:id="rId1"/>':'')
+    +'</worksheet>';
+  var settings=[
+    ['項目','內容'],
+    ['格式版本','1'],
+    ['下一編號',String(S.seq||1)],
+    ['收合子女',JSON.stringify(S.collapsedChildren||{})],
+    ['收合祖先',JSON.stringify(S.collapsedAncestors||{})],
+    ['說明','還原家譜需要這張表，請勿刪除或改名。「家譜」表可直接編輯姓名、日期、備註；編號欄請勿更改，父母／配偶以編號對應。']];
+  var sheet2='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+    +'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+    +' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+    +'<sheetViews><sheetView workbookViewId="0"/></sheetViews>'
+    +'<cols><col min="1" max="1" width="16" customWidth="1"/>'
+    +'<col min="2" max="2" width="90" customWidth="1"/></cols>'
+    +'<sheetData>'+settings.map(function(row,i){
+      var r=i+1;
+      return '<row r="'+r+'"'+(i===settings.length-1?' ht="36" customHeight="1"':'')+'>'
+        +excelCell(0,r,row[0],i===0?1:5)+excelCell(1,r,row[1],i===0?1:4)+'</row>';}).join('')
+    +'</sheetData></worksheet>';
+  var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+    +'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+    +'<fonts count="3">'
+    +'<font><sz val="11"/><name val="Microsoft JhengHei"/><color rgb="FF1F2A37"/></font>'
+    +'<font><b/><sz val="11"/><name val="Microsoft JhengHei"/><color rgb="FFFFFFFF"/></font>'
+    +'<font><b/><sz val="11"/><name val="Microsoft JhengHei"/><color rgb="FF1B2A4A"/></font>'
+    +'</fonts>'
+    +'<fills count="4"><fill><patternFill patternType="none"/></fill>'
+    +'<fill><patternFill patternType="gray125"/></fill>'
+    +'<fill><patternFill patternType="solid"><fgColor rgb="FF1B2A4A"/><bgColor rgb="FF1B2A4A"/></patternFill></fill>'
+    +'<fill><patternFill patternType="solid"><fgColor rgb="FFFFF3D6"/><bgColor rgb="FFFFF3D6"/></patternFill></fill>'
+    +'</fills>'
+    +'<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>'
+    +'<border><left style="thin"><color rgb="FFD9DEE8"/></left>'
+    +'<right style="thin"><color rgb="FFD9DEE8"/></right>'
+    +'<top style="thin"><color rgb="FFD9DEE8"/></top>'
+    +'<bottom style="thin"><color rgb="FFD9DEE8"/></bottom><diagonal/></border></borders>'
+    +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+    +'<cellXfs count="6">'
+    +'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+    +'<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+    +'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>'
+    +'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+    +'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1" indent="1"/></xf>'
+    +'<xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>'
+    +'</cellXfs>'
+    +'<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'
+    +'</styleSheet>';
+  var drawing='',drawingRels='';
+  if(images.length){
+    var anchors=images.map(function(img,i){
+      var ext=60*9525;
+      return '<xdr:oneCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>95250</xdr:colOff>'
+        +'<xdr:row>'+img.row+'</xdr:row><xdr:rowOff>57150</xdr:rowOff></xdr:from>'
+        +'<xdr:ext cx="'+ext+'" cy="'+ext+'"/>'
+        +'<xdr:pic><xdr:nvPicPr><xdr:cNvPr id="'+(i+2)+'" name="'+xmlEsc('照片-'+(img.name||''))+'"/>'
+        +'<xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>'
+        +'<xdr:blipFill><a:blip r:embed="rId'+(i+1)+'"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>'
+        +'<xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+ext+'" cy="'+ext+'"/></a:xfrm>'
+        +'<a:prstGeom prst="roundRect"><a:avLst><a:gd name="adj" fmla="val 12000"/></a:avLst></a:prstGeom></xdr:spPr>'
+        +'</xdr:pic><xdr:clientData/></xdr:oneCellAnchor>';}).join('');
+    drawing='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+      +'<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing"'
+      +' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+      +' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+      +anchors+'</xdr:wsDr>';
+    drawingRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+      +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      +images.map(function(img,i){
+        return '<Relationship Id="rId'+(i+1)+'"'
+          +' Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"'
+          +' Target="../media/image'+(i+1)+'.'+img.ext+'"/>';}).join('')
+      +'</Relationships>';}
+  var exts={};images.forEach(function(img){exts[img.ext]=1;});
+  var contentTypes='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+    +'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+    +'<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+    +'<Default Extension="xml" ContentType="application/xml"/>'
+    +(exts.jpg?'<Default Extension="jpg" ContentType="image/jpeg"/>':'')
+    +(exts.png?'<Default Extension="png" ContentType="image/png"/>':'')
+    +(exts.gif?'<Default Extension="gif" ContentType="image/gif"/>':'')
+    +'<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+    +'<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+    +'<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+    +'<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+    +(images.length?'<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>':'')
+    +'<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'
+    +'<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>'
+    +'</Types>';
+  var nowIso=new Date().toISOString().replace(/\.\d+Z$/,'Z');
+  var files=[
+    {name:'[Content_Types].xml',data:utf8Bytes(contentTypes)},
+    {name:'_rels/.rels',data:utf8Bytes('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+      +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      +'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
+      +'<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'
+      +'<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>'
+      +'</Relationships>')},
+    {name:'docProps/core.xml',data:utf8Bytes('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+      +'<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"'
+      +' xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/"'
+      +' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
+      +'<dc:title>家譜</dc:title><dc:creator>Family Tree</dc:creator>'
+      +'<dcterms:created xsi:type="dcterms:W3CDTF">'+nowIso+'</dcterms:created>'
+      +'<dcterms:modified xsi:type="dcterms:W3CDTF">'+nowIso+'</dcterms:modified>'
+      +'</cp:coreProperties>')},
+    {name:'docProps/app.xml',data:utf8Bytes('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+      +'<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">'
+      +'<Application>Family Tree</Application></Properties>')},
+    {name:'xl/workbook.xml',data:utf8Bytes('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+      +'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+      +' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+      +'<bookViews><workbookView activeTab="0"/></bookViews>'
+      +'<sheets><sheet name="家譜" sheetId="1" r:id="rId1"/>'
+      +'<sheet name="還原設定" sheetId="2" r:id="rId2"/></sheets>'
+      +'<definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">\'家譜\'!$1:$1</definedName></definedNames>'
+      +'<calcPr fullCalcOnLoad="1"/></workbook>')},
+    {name:'xl/_rels/workbook.xml.rels',data:utf8Bytes('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+      +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      +'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'
+      +'<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>'
+      +'<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+      +'</Relationships>')},
+    {name:'xl/styles.xml',data:utf8Bytes(styles)},
+    {name:'xl/worksheets/sheet1.xml',data:utf8Bytes(sheet1)},
+    {name:'xl/worksheets/sheet2.xml',data:utf8Bytes(sheet2)}];
+  if(images.length){
+    files.push({name:'xl/worksheets/_rels/sheet1.xml.rels',data:utf8Bytes(
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+      +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      +'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/>'
+      +'</Relationships>')});
+    files.push({name:'xl/drawings/drawing1.xml',data:utf8Bytes(drawing)});
+    files.push({name:'xl/drawings/_rels/drawing1.xml.rels',data:utf8Bytes(drawingRels)});
+    images.forEach(function(img,i){
+      files.push({name:'xl/media/image'+(i+1)+'.'+img.ext,data:img.bytes});});}
+  return {bytes:zipStore(files),photoCount:images.length};}
+/* ---- Excel 讀取 ---- */
+function resolveZipPath(baseDir,target){
+  if(!target)return '';
+  target=String(target).replace(/\\/g,'/');
+  if(target.charAt(0)==='/')return target.slice(1);
+  var parts=(baseDir?baseDir.split('/') : []).concat(target.split('/'));
+  var out=[];
+  parts.forEach(function(part){
+    if(part===''||part==='.')return;
+    if(part==='..')out.pop();else out.push(part);});
+  return out.join('/');}
+function parseRels(xml){
+  var map={},m,re=/<Relationship\b([^>]*?)\/?>/g;
+  while((m=re.exec(xml||''))){
+    var id=/\bId="([^"]*)"/.exec(m[1]),target=/\bTarget="([^"]*)"/.exec(m[1]);
+    if(id&&target)map[id[1]]=xmlUnesc(target[1]);}
+  return map;}
+function parseSharedStrings(xml){
+  if(!xml)return [];
+  var out=[],m,re=/<si\b[^>]*>([\s\S]*?)<\/si>/g;
+  while((m=re.exec(xml))){
+    var texts=[],t,tre=/<t\b[^>]*>([\s\S]*?)<\/t>/g;
+    while((t=tre.exec(m[1])))texts.push(xmlUnesc(t[1]));
+    out.push(texts.join(''));}
+  return out;}
+function parseSheetRows(xml,shared){
+  var rows=[],m,re=/<row\b([^>]*)>([\s\S]*?)<\/row>/g,autoRow=0;
+  while((m=re.exec(xml||''))){
+    autoRow++;
+    var rAttr=/\br="(\d+)"/.exec(m[1]);
+    var rowNum=rAttr?parseInt(rAttr[1],10):autoRow;
+    var cells={},c,cre=/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g,autoCol=0;
+    while((c=cre.exec(m[2]))){
+      var attrs=c[1],inner=c[2]||'';
+      var ref=/\br="([A-Z]+)\d+"/.exec(attrs);
+      var col=ref?colIndex(ref[1]):autoCol;
+      autoCol=col+1;
+      var type=(/\bt="([^"]*)"/.exec(attrs)||[])[1]||'';
+      var value='';
+      if(type==='inlineStr'){
+        var texts=[],t,tre=/<t\b[^>]*>([\s\S]*?)<\/t>/g;
+        while((t=tre.exec(inner)))texts.push(xmlUnesc(t[1]));
+        value=texts.join('');
+      }else{
+        var v=/<v>([\s\S]*?)<\/v>/.exec(inner);
+        if(v){
+          value=xmlUnesc(v[1]);
+          if(type==='s')value=shared[parseInt(value,10)]||'';
+          else if(type==='b')value=(value==='1'||value==='true')?'是':'否';}}
+      cells[col]=value;}
+    rows.push({row:rowNum,cells:cells});}
+  return rows;}
+function sheetPhotos(entries,sheetPath,sheetXml){
+  var photos={};
+  var drawingId=(/<drawing\b[^>]*\br:id="([^"]*)"/.exec(sheetXml)||[])[1];
+  if(!drawingId)return photos;
+  var sheetDir=sheetPath.split('/').slice(0,-1).join('/');
+  var relsName=sheetDir+'/_rels/'+sheetPath.split('/').pop()+'.rels';
+  var rels=parseRels(entries[relsName]?new TextDecoder().decode(entries[relsName]):'');
+  var drawingPath=resolveZipPath(sheetDir,rels[drawingId]);
+  if(!entries[drawingPath])return photos;
+  var drawingXml=new TextDecoder().decode(entries[drawingPath]);
+  var drawingDir=drawingPath.split('/').slice(0,-1).join('/');
+  var dRelsName=drawingDir+'/_rels/'+drawingPath.split('/').pop()+'.rels';
+  var dRels=parseRels(entries[dRelsName]?new TextDecoder().decode(entries[dRelsName]):'');
+  var anchorRe=/<(?:\w+:)?(oneCellAnchor|twoCellAnchor)\b[^>]*>([\s\S]*?)<\/(?:\w+:)?\1>/g,m;
+  while((m=anchorRe.exec(drawingXml))){
+    var block=m[2];
+    var rowM=/<(?:\w+:)?from>[\s\S]*?<(?:\w+:)?row>(\d+)<\/(?:\w+:)?row>/.exec(block);
+    var embedM=/<a:blip\b[^>]*\br:embed="([^"]*)"/.exec(block);
+    if(!rowM||!embedM)continue;
+    var rowNum=parseInt(rowM[1],10)+1; /* Excel 列號（1-based） */
+    if(photos[rowNum])continue;
+    var mediaPath=resolveZipPath(drawingDir,dRels[embedM[1]]);
+    var bytes=entries[mediaPath];
+    if(!bytes||!bytes.length)continue;
+    var ext=(mediaPath.split('.').pop()||'').toLowerCase();
+    var mime=ext==='png'?'image/png':ext==='gif'?'image/gif'
+      :ext==='webp'?'image/webp':'image/jpeg';
+    photos[rowNum]=bytesToDataUrl(bytes,mime);}
+  return photos;}
+function parseExcelState(bytes){
+  var entries=unzipEntries(bytes);
+  var dec=new TextDecoder('utf-8');
+  function text(name){return entries[name]?dec.decode(entries[name]):'';}
+  var workbookXml=text('xl/workbook.xml');
+  if(!workbookXml)throw new Error('not-excel');
+  var wbRels=parseRels(text('xl/_rels/workbook.xml.rels'));
+  var sheets=[],m,re=/<sheet\b([^>]*?)\/?>/g;
+  while((m=re.exec(workbookXml))){
+    var name=/\bname="([^"]*)"/.exec(m[1]);
+    var rid=/\br:id="([^"]*)"/.exec(m[1]);
+    if(name&&rid&&wbRels[rid[1]])
+      sheets.push({name:xmlUnesc(name[1]),path:resolveZipPath('xl',wbRels[rid[1]])});}
+  if(!sheets.length)throw new Error('not-excel');
+  var main=sheets.filter(function(s){return s.name==='家譜';})[0]||sheets[0];
+  var settingsSheet=sheets.filter(function(s){return s.name==='還原設定';})[0]||null;
+  var shared=parseSharedStrings(text('xl/sharedStrings.xml'));
+  var mainXml=text(main.path);
+  var rows=parseSheetRows(mainXml,shared);
+  if(!rows.length)throw new Error('not-excel');
+  var headerRow=rows[0],headers={};
+  Object.keys(headerRow.cells).forEach(function(col){
+    var h=String(headerRow.cells[col]||'').trim();
+    if(h)headers[h]=parseInt(col,10);});
+  if(headers['姓名']==null)throw new Error('not-excel');
+  function cell(row,label){
+    var col=headers[label];
+    return col==null?'':String(row.cells[col]==null?'':row.cells[col]).trim();}
+  var photos=sheetPhotos(entries,main.path,mainXml);
+  var people={};
+  rows.slice(1).forEach(function(row){
+    var name=cell(row,'姓名');
+    if(!name)return;
+    var id=cell(row,'編號')||('p'+row.row);
+    if(people[id])id=id+'_'+row.row;
+    function datePart(y,m,d){return {y:cell(row,y),m:cell(row,m),d:cell(row,d)};}
+    var birth=datePart('出生年','出生月','出生日');
+    var death=datePart('身故年','身故月','身故日');
+    var deceasedRaw=cell(row,'已故');
+    var display=cell(row,'顯示');
+    var genderRaw=cell(row,'性別');
+    people[id]={
+      id:id,name:name,
+      gender:genderRaw==='男'||genderRaw==='m'?'m':genderRaw==='女'||genderRaw==='f'?'f':'',
+      birth:birth,death:death,
+      deceased:/^(是|true|1|y|歿)$/i.test(deceasedRaw)||!!(death.y||death.m||death.d),
+      note:cell(row,'備註'),
+      photo:photos[row.row]||'',
+      hidden:display==='隱藏',faded:display==='淡化',
+      parents:cell(row,'父母編號').split(/[,，、;；\s]+/).filter(Boolean),
+      spouses:cell(row,'配偶編號：狀態').split(/[;；]+/).filter(Boolean).map(function(part){
+        var seg=part.split(/[:：]/),sid=(seg[0]||'').trim(),st=(seg[1]||'').trim();
+        return {id:sid,status:st==='離婚'||st==='divorced'?'divorced'
+          :st==='冥婚'||st==='ming'?'ming':'married'};})
+        .filter(function(s){return s.id;}),
+      divorceFadeAck:/^(是|true|1|y)$/i.test(cell(row,'離婚淡化確認'))};});
+  if(!Object.keys(people).length)throw new Error('not-excel');
+  var state={v:1,seq:1,people:people,collapsedChildren:{},collapsedAncestors:{}};
+  if(settingsSheet){
+    var sRows=parseSheetRows(text(settingsSheet.path),shared);
+    sRows.forEach(function(row){
+      var label=String(row.cells[0]||'').trim(),value=String(row.cells[1]||'').trim();
+      if(label==='下一編號'){var n=parseInt(value,10);if(!isNaN(n))state.seq=n;}
+      else if(label==='收合子女'||label==='收合祖先'){
+        try{var parsed=JSON.parse(value);
+          if(parsed&&typeof parsed==='object')
+            state[label==='收合子女'?'collapsedChildren':'collapsedAncestors']=parsed;
+        }catch(e){}}});}
+  return state;}
+var excelBusy=false,excelDownloadUrl='';
+async function exportExcel(){
   if(!allPeople().length){toast('還沒有資料，先填第一位');return;}
-  if(jsonBusy){toast('JSON 產生中，請稍等');return;}
-  jsonBusy=true;
+  if(excelBusy){toast('Excel 產生中，請稍等');return;}
+  excelBusy=true;
   /* 跟 PDF 一樣：點擊立即在下方顯示產生中，完成／失敗都有狀態面板 */
-  showBusyModal('JSON 產生中','正在產生 JSON 備份（含頭像照片），人多時需要幾秒鐘…','jsonBusyMsg');
+  showBusyModal('Excel 產生中','正在產生 Excel 備份（含頭像照片），人多時需要幾秒鐘…','excelBusyMsg');
   await waitPaint();
-  var filename=exportFilename('json');
-  var blob=null;
+  var filename=exportFilename('xlsx');
+  var blob=null,photoCount=0;
   try{
-    /* JSON 內含頭像照片（base64），一個檔案完整打包轉移 */
-    blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
-    if(!blob||!blob.size)throw new Error('empty-json');
-    if(jsonDownloadUrl)URL.revokeObjectURL(jsonDownloadUrl);
-    jsonDownloadUrl=URL.createObjectURL(blob);
+    /* Excel 內含頭像照片（嵌入照片欄），一個檔案完整打包轉移，
+       之後用「讀取 Excel 備份」即可還原整棵家譜 */
+    var built=await buildExcelBytes();
+    photoCount=built.photoCount;
+    blob=new Blob([built.bytes],{type:XLSX_MIME});
+    if(!blob||!blob.size)throw new Error('empty-excel');
+    if(excelDownloadUrl)URL.revokeObjectURL(excelDownloadUrl);
+    excelDownloadUrl=URL.createObjectURL(blob);
   }catch(e){blob=null;}
-  jsonBusy=false;
+  excelBusy=false;
   if(!blob){
-    showModal('JSON 產生失敗',
-      '這台裝置暫時產生不出 JSON 備份（可能是資料太大或記憶體不足）。\n可以稍後再試一次；成功前先不要清除本機資料。',
-      [{label:'關閉'},{label:'再試一次',primary:true,keep:true,fn:function(){exportJSON();}}]);
+    showModal('Excel 產生失敗',
+      '這台裝置暫時產生不出 Excel 備份（可能是資料太大或記憶體不足）。\n可以稍後再試一次；成功前先不要清除本機資料。',
+      [{label:'關閉'},{label:'再試一次',primary:true,keep:true,fn:function(){exportExcel();}}]);
     return;}
-  var url=jsonDownloadUrl;
+  var url=excelDownloadUrl;
   var peopleCount=allPeople().length;
-  var photoCount=allPeople().filter(function(p){return p.photo;}).length;
   /* 先嘗試自動下載；同時開完成面板當備援——手機瀏覽器／內嵌視窗
      若擋下自動下載，使用者還能點按鈕或分享儲存，不會沒反應。 */
   try{downloadBlobUrl(url,filename);}catch(e){}
   var buttons=[{label:'關閉'}];
   var file=null;
-  try{file=new File([blob],filename,{type:'application/json'});}catch(e){}
+  try{file=new File([blob],filename,{type:XLSX_MIME});}catch(e){}
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
     buttons.push({label:'分享／儲存',keep:true,fn:function(){
       navigator.share({files:[file],title:'家譜備份'}).catch(function(err){
         if(!err||err.name!=='AbortError')
-          toast('分享沒成功，請點「下載 JSON」再試一次');});}});}
-  buttons.push({label:'下載 JSON',primary:true,keep:true,fn:function(){
+          toast('分享沒成功，請點「下載 Excel」再試一次');});}});}
+  buttons.push({label:'下載 Excel',primary:true,keep:true,fn:function(){
     downloadBlobUrl(url,filename);
-    toast('已開始下載 JSON；若沒出現，請再點一次「下載 JSON」');}});
-  showModal('JSON 已產生',
-    '<div class="dlMeta" style="margin-top:0">檔名 '+filename+'・共 '+peopleCount+' 人・頭像 '+photoCount+' 張・大小 '+fileSizeText(blob.size)
-    +'\n已嘗試自動下載。若下載沒出現，點下方「下載 JSON」再試一次。</div>',
+    toast('已開始下載 Excel；若沒出現，請再點一次「下載 Excel」');}});
+  showModal('Excel 已產生',
+    '<div class="dlMeta" style="margin-top:0">檔名 '+filename+'・共 '+peopleCount+' 人・照片 '+photoCount+' 張・大小 '+fileSizeText(blob.size)
+    +'\n已嘗試自動下載。若下載沒出現，點下方「下載 Excel」再試一次。'
+    +'\n之後用「讀取 Excel 備份」選這個檔案，就能還原整棵家譜（含照片）。</div>',
     buttons);}
-/* ============ 同頁上傳給站長 ============
-   直接在本頁彈窗填名字，把 JSON 備份（與「儲存 JSON 備份」相同內容，
-   含頭像）分段傳到上傳管理，不嵌外部畫面（會被擋）。
-   跨來源傳送分四層自動切換（見下方傳送機制說明），
-   全部被擋時才顯示小視窗上傳備援。 */
-var UPLOAD_URL='https://muse.ai/s/zu-pu-shang-chuan-guan-li-rxv6xdxuxvrxtxfxdj/5izXYnZRyBBORh07imrhW9UO1CgsGq1y2_yJ2noTA18';
-var UPLOAD_MAX_BYTES=20*1024*1024;
-var uploadBusy=false;
-function base64UrlEncode(bytes){
-  var bin='',CHUNK=0x8000;
-  for(var i=0;i<bytes.length;i+=CHUNK)
-    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CHUNK));
-  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
-function bytesToBase64(bytes){
-  var bin='',CHUNK=0x8000;
-  for(var i=0;i<bytes.length;i+=CHUNK)
-    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CHUNK));
-  return btoa(bin);}
-async function gzipBase64Url(text){
-  if(typeof CompressionStream==='undefined')throw new Error('no-compression');
-  var cs=new CompressionStream('gzip');
-  var writer=cs.writable.getWriter();
-  /* 先開始讀取再寫入：等寫入完成才讀會互相等待卡住（實測） */
-  var readPromise=new Response(cs.readable).arrayBuffer();
-  writer.write(new TextEncoder().encode(text)).catch(function(){});
-  writer.close().catch(function(){});
-  var buf=await Promise.race([readPromise,
-    new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},20000);})]);
-  return base64UrlEncode(new Uint8Array(buf));}
-/* 上傳傳送機制（跨來源修正）：
-   舊版先用 application/json 傳送，瀏覽器會先送預檢（OPTIONS），
-   上傳管理不回跨來源許可，預檢被擋、整包傳不出去；而且只有第一步
-   失敗才改備用方式，後段失敗就直接顯示失敗。
-   新版四層、任一層成功就停，全部用同一個 uploadId 重送：
-   接收端以 uploadId 認檔案、完成登記可重複呼叫不會重複建檔
-   （已實測），所以換通道重送整包安全、不會傳兩份。
-   1 直接傳送：text/plain 簡單請求免預檢，能讀回覆＝可確認成功；
-     若伺服器回覆拒收這種格式（讀得到 HTTP 錯誤），再試 JSON 格式。
-   2 備用傳送：no-cors 送出，讀不到回覆，只能請站長確認。
-   3 表單傳送：隱藏表單送出（不走 fetch），同樣讀不到回覆。
-   4 小視窗上傳：開上傳管理小視窗、家譜自動帶入，在小視窗按確認
-     （同來源傳送，保證能傳）；資料太大帶不進網址時改下載 JSON
-     在小視窗選檔。 */
-var UPLOAD_CHUNK_BYTES=768*1024;
-var uploadCallSeq=0;
-function newUploadId(){
-  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){
-    var r=Math.random()*16|0;return (c=='x'?r:(r&0x3|0x8)).toString(16);});}
-function uploadPayload(action,args){
-  return JSON.stringify({action:action,args:args,
-    actionCallId:'up-'+Date.now()+'-'+(++uploadCallSeq)});}
-function uploadErrText(e){
-  if(!e)return 'unknown';
-  return ((e.name?e.name+':':'')+(e.message||String(e))).slice(0,80);}
-/* fetch 通道：mode='cors' 可讀回覆確認結果；mode='no-cors' 只送出 */
-async function uploadFetchSend(action,args,mode,contentType){
-  var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
-  var timer=ctrl?setTimeout(function(){ctrl.abort();},120000):null;
-  try{
-    var res=await fetch(UPLOAD_URL+'/actions',{
-      method:'POST',mode:mode,
-      headers:{'Content-Type':contentType},
-      body:uploadPayload(action,args),
-      signal:ctrl?ctrl.signal:undefined});
-    if(mode==='no-cors')return null;
-    var body=null;
-    try{body=await res.json();}catch(e){}
-    if(!res.ok)throw new Error('http-'+res.status);
-    if(body&&body.error)throw new Error('action-error');
-    return (body&&'data' in body)?body.data:body;
-  }finally{if(timer)clearTimeout(timer);}}
-/* 表單通道：隱藏 iframe＋text/plain 表單，欄位名拼出 JSON 本體。
-   不走 fetch，瀏覽器擋 fetch 時仍可能送得出去；讀不到回覆。 */
-function uploadFormSend(action,args){
-  return new Promise(function(resolve,reject){
-    var seq=++uploadCallSeq;
-    var iframe=document.createElement('iframe');
-    iframe.name='upFrame'+seq;
-    iframe.style.display='none';
-    iframe.setAttribute('aria-hidden','true');
-    var form=document.createElement('form');
-    form.method='POST';
-    form.action=UPLOAD_URL+'/actions';
-    form.enctype='text/plain';
-    form.target=iframe.name;
-    form.style.display='none';
-    var input=document.createElement('input');
-    input.type='hidden';
-    var payload=uploadPayload(action,args);
-    input.name=payload.slice(0,-1)+',"pad":"';
-    input.value='"}';
-    form.appendChild(input);
-    var done=false,loads=0;
-    var timer=setTimeout(function(){
-      var e=new Error('form-timeout');e.noRetry=true;finish(e);},40000);
-    function finish(err){
-      if(done)return;done=true;clearTimeout(timer);
-      setTimeout(function(){
-        if(iframe.parentNode)iframe.parentNode.removeChild(iframe);
-        if(form.parentNode)form.parentNode.removeChild(form);},500);
-      if(err)reject(err);else resolve(null);}
-    iframe.onload=function(){
-      loads++;
-      if(loads===1){
-        try{form.submit();}catch(e){finish(e);}
-      }else finish(null);};
-    document.body.appendChild(iframe);
-    document.body.appendChild(form);});}
-/* 分段傳整包：send 決定通道；每段失敗自動重試一次。
-   send 回傳 null＝讀不到回覆（備用通道），不當失敗。 */
-async function uploadChunksWith(blob,meta,uploadId,send,onProgress){
-  var total=Math.max(1,Math.ceil(blob.size/UPLOAD_CHUNK_BYTES));
-  for(var i=0;i<total;i++){
-    var slice=blob.slice(i*UPLOAD_CHUNK_BYTES,(i+1)*UPLOAD_CHUNK_BYTES);
-    var dataBase64=bytesToBase64(new Uint8Array(await slice.arrayBuffer()));
-    var args={uploadId:uploadId,index:i,dataBase64:dataBase64};
-    var r;
-    try{r=await send('uploadChunk',args);}
-    catch(e){
-      if(e&&e.noRetry)throw e;
-      await new Promise(function(res){setTimeout(res,800);});
-      r=await send('uploadChunk',args);}
-    if(r&&r.ok===false)throw new Error('chunk-rejected');
-    if(onProgress)onProgress(i+1,total);}
-  var finArgs=Object.assign({uploadId:uploadId},meta);
-  var fin;
-  try{fin=await send('uploadFinalize',finArgs);}
-  catch(e){
-    if(e&&e.noRetry)throw e;
-    await new Promise(function(res){setTimeout(res,800);});
-    fin=await send('uploadFinalize',finArgs);}
-  if(fin&&fin.ok===false)throw new Error('finalize-'+(fin.error||'failed'));
-  return fin;}
-function downloadUploadJson(jsonText,filename){
-  var blob=new Blob([jsonText],{type:'application/json'});
-  if(jsonDownloadUrl)URL.revokeObjectURL(jsonDownloadUrl);
-  jsonDownloadUrl=URL.createObjectURL(blob);
-  downloadBlobUrl(jsonDownloadUrl,filename);}
-/* 備援：開上傳管理小視窗，家譜用 #auto= 自動帶入。
-   先同步開窗（保留使用者點擊手勢、避免被彈出封鎖），
-   壓縮完成後再把小視窗導到帶資料的網址。 */
-var UPLOAD_POPUP_MAX_URL=1000000;
-async function openUploadPopup(jsonText,filename){
-  var win=null;
-  try{win=window.open(UPLOAD_URL,'familyTreeUpload','width=540,height=780');}catch(e){}
-  var status=document.getElementById('upStatus');
-  try{
-    var encoded=await gzipBase64Url(jsonText);
-    var url=UPLOAD_URL+'#auto='+encoded;
-    if(url.length<=UPLOAD_POPUP_MAX_URL){
-      if(win&&!win.closed){
-        win.location.assign(url);
-        if(win.focus)win.focus();
-        if(status){status.className='ok';
-          status.textContent='已開啟上傳小視窗，家譜已自動帶入，請在小視窗填名字（可不填）按「確認上傳」。';}
-        toast('請在小視窗按「確認上傳」');
-        return;}
-      var w2=window.open(url,'_blank');
-      if(w2){toast('請在新分頁按「確認上傳」');return;}
-      if(status){status.className='err';
-        status.textContent='瀏覽器擋住了小視窗。請允許本站彈出視窗，再點一次「開小視窗上傳」。';}
-      toast('小視窗被擋，請允許彈出視窗');
-      return;}
-  }catch(e){}
-  downloadUploadJson(jsonText,filename);
-  if(status){status.className='';
-    status.textContent='家譜資料較大，帶不進小視窗網址，已自動下載 JSON（'+filename+'），請在小視窗選剛下載的檔案上傳。';}
-  toast('已下載 JSON，請在小視窗選檔上傳');
-  if(!win||win.closed)window.open(UPLOAD_URL,'_blank');}
-function showUploadModal(jsonText){
-  var filename=exportFilename('json');
-  var blob=new Blob([jsonText],{type:'application/json'});
-  var peopleCount=allPeople().length;
-  var body='<p class="uploadHint">家譜共 '+peopleCount+' 人・大小 '+fileSizeText(blob.size)
-    +'，填好名字按「確認上傳」，直接在本頁傳給站長，不用離開這頁。'
-    +'若瀏覽器擋住直接傳送，會自動改用備用方式。</p>'
-    +'<div class="uploadField"><label for="upName">你的名字（必填）</label>'
-    +'<input id="upName" type="text" maxlength="50" autocomplete="name" placeholder="例如：王小明"></div>'
-    +'<div class="uploadField"><label for="upNote">備註（選填）</label>'
-    +'<input id="upNote" type="text" maxlength="500" placeholder="想跟站長說的話"></div>'
-    +'<div class="uploadBar" id="upBar"><i id="upBarFill"></i></div>'
-    +'<div id="upStatus"></div>'
-    +'<div id="upDetail"></div>'
-    +'<div class="uploadFallback" id="upFallback">'
-    +'<button type="button" id="upOpenPage" class="primary">開小視窗上傳</button>'
-    +'<button type="button" id="upDownload">下載 JSON</button></div>';
-  showModal('上傳家譜檔案',body,[
-    {label:'關閉'},
-    {label:'確認上傳',primary:true,keep:true,fn:function(){startUpload();}}]);
-  document.getElementById('upOpenPage').onclick=function(){
-    openUploadPopup(jsonText,filename);};
-  document.getElementById('upDownload').onclick=function(){
-    downloadUploadJson(jsonText,filename);
-    toast('已開始下載 JSON');};
-  var nameInput=document.getElementById('upName');
-  nameInput.addEventListener('keydown',function(e){
-    if(e.key==='Enter'){e.preventDefault();startUpload();}});
-  async function startUpload(){
-    if(uploadBusy){toast('正在上傳，請稍等');return;}
-    var status=document.getElementById('upStatus');
-    var bar=document.getElementById('upBar');
-    var fill=document.getElementById('upBarFill');
-    var fallback=document.getElementById('upFallback');
-    var name=nameInput.value.trim();
-    if(!name){
-      status.className='err';status.textContent='請先填你的名字，站長才知道是誰傳的。';
-      nameInput.focus();return;}
-    uploadBusy=true;
-    fallback.classList.remove('show');
-    var detail=document.getElementById('upDetail');
-    if(detail)detail.textContent='';
-    bar.style.display='block';fill.style.width='0%';
-    status.className='';status.textContent='正在上傳… 0%';
-    var meta={fileName:filename,uploaderName:name,
-      note:document.getElementById('upNote').value.trim(),
-      sizeBytes:blob.size,contentType:'application/json'};
-    /* 四層通道共用同一個 uploadId：換通道重送不會重複建檔 */
-    var uploadId=newUploadId();
-    var errors=[];
-    function progress(label){
-      return function(done,total){
-        var pct=Math.round(done/total*100);
-        fill.style.width=pct+'%';
-        status.textContent=label+'… '+pct+'%';};}
-    function verified(){
-      fill.style.width='100%';
-      status.className='ok';
-      status.textContent='✓ 上傳成功！家譜（'+peopleCount+' 人）已傳給站長，檔名「'+filename+'」。';
-      toast('上傳成功');}
-    function sentUnverified(){
-      /* 備用通道讀不到回覆：不宣稱成功，先請站長確認，
-         沒收到再用小視窗（同來源、可確認）再傳一次 */
-      fill.style.width='100%';
-      status.className='';
-      status.textContent='已用備用方式送出，但瀏覽器無法確認站長是否收到。'
-        +'請先請站長在管理頁確認「'+filename+'」；沒收到再點下方金色「開小視窗上傳」再傳一次。';
-      if(detail&&errors.length)detail.textContent='直接傳送被擋原因：'+errors.join('；');
-      fallback.classList.add('show');
-      toast('已送出，待站長確認');}
-    /* 第 1 層：直接傳送（免預檢），能讀回覆確認 */
-    try{
-      await uploadChunksWith(blob,meta,uploadId,
-        function(a,args){return uploadFetchSend(a,args,'cors','text/plain;charset=UTF-8');},
-        progress('正在上傳'));
-      verified();uploadBusy=false;return;
-    }catch(e){
-      errors.push('直接傳送：'+uploadErrText(e));
-      /* 讀得到 HTTP 錯誤＝伺服器拒收這種格式，改試 JSON 格式 */
-      if(e&&/^http-/.test(e.message||'')){
-        try{
-          status.textContent='正在換格式上傳… 0%';
-          await uploadChunksWith(blob,meta,uploadId,
-            function(a,args){return uploadFetchSend(a,args,'cors','application/json');},
-            progress('正在換格式上傳'));
-          verified();uploadBusy=false;return;
-        }catch(e2){errors.push('JSON 格式：'+uploadErrText(e2));}
-      }
-    }
-    /* 第 2 層：備用傳送（no-cors，只送出） */
-    try{
-      status.textContent='直接傳送被擋，改用備用方式上傳… 0%';
-      fill.style.width='0%';
-      await uploadChunksWith(blob,meta,uploadId,
-        function(a,args){return uploadFetchSend(a,args,'no-cors','text/plain;charset=UTF-8');},
-        progress('備用方式上傳中'));
-      sentUnverified();uploadBusy=false;return;
-    }catch(e){errors.push('備用傳送：'+uploadErrText(e));}
-    /* 第 3 層：表單傳送（不走 fetch） */
-    try{
-      status.textContent='再改用表單方式上傳… 0%';
-      fill.style.width='0%';
-      await uploadChunksWith(blob,meta,uploadId,uploadFormSend,
-        progress('表單方式上傳中'));
-      sentUnverified();uploadBusy=false;return;
-    }catch(e){errors.push('表單傳送：'+uploadErrText(e));}
-    /* 全部被擋：顯示原因細節＋小視窗備援（同來源，保證能傳） */
-    bar.style.display='none';
-    status.className='err';
-    status.textContent='直接上傳被瀏覽器擋住了。請點下方金色「開小視窗上傳」，'
-      +'家譜會自動帶入，在小視窗按「確認上傳」即可。';
-    if(detail)detail.textContent='擋住原因：'+errors.join('；');
-    fallback.classList.add('show');
-    uploadBusy=false;}}
-function oneClickUpload(){
-  if(uploadBusy){toast('正在上傳，請稍等');return;}
-  if(!allPeople().length){
-    showModal('還沒有資料','家譜還是空的，請先填資料，再點「上傳家譜檔案」傳給站長。',
-      [{label:'知道了',primary:true}]);
-    return;}
-  var jsonText=JSON.stringify(S,null,2);
-  var size=new Blob([jsonText]).size;
-  if(size>UPLOAD_MAX_BYTES){
-    showModal('家譜太大了','家譜資料超過 20 MB（頭像較多），無法直接上傳。'
-      +'請先「儲存 JSON 備份」，再聯絡站長。',[{label:'知道了',primary:true}]);
-    return;}
-  showUploadModal(jsonText);}
-async function importJSONFile(file){
+async function importBackupFile(file){
   try{
     if(file.size>50*1024*1024)throw new Error('too-big');
-    var data=JSON.parse(await file.text());
-    var st=normalizeState(data);
+    var bytes=new Uint8Array(await file.arrayBuffer());
+    var st=null,sourceLabel='Excel';
+    if(bytes.length>4&&bytes[0]===0x50&&bytes[1]===0x4B){
+      /* Excel 備份（.xlsx）：連同嵌入的照片一起還原 */
+      st=normalizeState(parseExcelState(bytes));
+    }else{
+      /* 相容舊版 JSON 備份，舊檔案一樣能還原 */
+      sourceLabel='舊 JSON';
+      st=normalizeState(JSON.parse(new TextDecoder('utf-8').decode(bytes)));}
     if(!st)throw new Error('bad-format');
-    applyImportedState(st,'JSON');
+    applyImportedState(st,sourceLabel);
   }catch(e){
     showModal('匯入失敗',e&&e.message==='too-big'
-      ?'這個檔案太大了（超過 50 MB），不像是家譜 JSON 備份檔。'
-      :'讀不懂這個檔案，請確認選的是「儲存 JSON 備份」產生的 .json 檔。',
+      ?'這個檔案太大了（超過 50 MB），不像是家譜備份檔。'
+      :'讀不懂這個檔案，請確認選的是「儲存 Excel 備份」產生的 .xlsx 檔（舊版 .json 備份也可以）。',
       [{label:'知道了'}]);}}
 function normalizeState(data){
   if(!data||typeof data!=='object')return null;
@@ -3539,60 +3802,42 @@ function clearLocalData(){
   if(!allPeople().length){toast('還沒有資料，不用清除');return;}
   showModal('清除本機資料','會清除這台裝置瀏覽器裡保存的家譜（本次開啟期間可用「復原」救回）。確定清除嗎？',
     [{label:'取消'},{label:'確定清除',danger:true,fn:function(){
-      pushUndo();S=emptyState();
+      pushUndo();S=emptyState();stateVer++;
       try{localStorage.removeItem(LS_KEY);}catch(e){}
       render();fitView();toast('已清除本機資料',true);}}]);}
 (function(){
-  var dlMenu=document.getElementById('dlMenu');
   var menu=document.getElementById('menu');
-  /* 備份/還原選單：PDF／JSON 備份＋匯入還原，每項一行小字說明用途 */
-  var dlItems=[
-    {label:'儲存 PDF 檔案',desc:'整棵家譜 PDF，方便傳給家人／列印',fn:exportPDF},
-    {label:'儲存 JSON 備份',desc:'完整備份，換手機／電腦還原',fn:exportJSON},
-    {label:'讀取 JSON 備份',desc:'選備份檔，還原整棵家譜',fn:function(){pickFile('.json,application/json');}}
-  ];
-  /* 更多選單：其餘功能 */
-  var moreItems=[
+  /* 單一選單（原「備份/還原」＋「更多」合併）：全部功能一處找齊，
+     工具列只剩「一覽圖／選單」兩顆，手機上統計也不擠。
+     每項一行小字說明用途，項目之間一律同款分隔線。 */
+  var items=[
     {label:'全部展開顯示',desc:'收合／隱藏／淡化一次全部顯示',cls:'goldItem',fn:showAllConfirm},
-    {label:'上傳家譜檔案',desc:'在本頁直接上傳給站長',fn:oneClickUpload},
+    {label:'儲存 PDF 檔案',desc:'整棵家譜 PDF，方便傳給家人／列印',fn:exportPDF},
+    {label:'儲存 Excel 備份',desc:'含照片，換手機／電腦還原',fn:exportExcel},
+    {label:'讀取 Excel 備份',desc:'選備份檔，還原整棵家譜（含照片）',fn:function(){pickFile('.xlsx,.json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/json');}},
     {label:'清除本機資料',desc:'刪除這台裝置保存的家譜',cls:'danger',fn:clearLocalData}
   ];
-  /* 所有選單同一規格：項目之間一律插入同款分隔線，不再有的有、有的沒有 */
-  function buildMenu(el,items){
-    el.innerHTML='';
-    items.forEach(function(it,idx){
-      if(idx>0){var d=document.createElement('div');d.className='sep';el.appendChild(d);}
-      /* 有 href 的項目用連結呈現（新分頁開啟），樣式與按鈕項目完全同款 */
-      var b=document.createElement(it.href?'a':'button');
-      if(it.href){b.href=it.href;b.target='_blank';b.rel='noopener noreferrer';}
-      var lab=document.createElement('span');lab.textContent=it.label;b.appendChild(lab);
-      if(it.desc){var ds=document.createElement('span');ds.className='miDesc';ds.textContent=it.desc;b.appendChild(ds);}
-      if(it.cls)b.className=it.cls;
-      b.onclick=function(){closeMenus();if(it.fn)it.fn();};
-      el.appendChild(b);});}
-  buildMenu(dlMenu,dlItems);
-  buildMenu(menu,moreItems);
-  function closeMenus(){dlMenu.classList.remove('open');menu.classList.remove('open');}
-  function toggleMenu(el){
-    var willOpen=!el.classList.contains('open');
-    closeMenus();
-    if(willOpen){
-      /* 貼齊工具列下方、右邊對齊畫面，不溢出手機寬度 */
-      var bar=document.getElementById('topbar').getBoundingClientRect();
-      el.style.top=(bar.bottom+6)+'px';
-      el.classList.add('open');}}
-  document.getElementById('downloadBtn').onclick=function(e){
-    e.stopPropagation();toggleMenu(dlMenu);};
+  items.forEach(function(it,idx){
+    if(idx>0){var d=document.createElement('div');d.className='sep';menu.appendChild(d);}
+    var b=document.createElement('button');
+    var lab=document.createElement('span');lab.textContent=it.label;b.appendChild(lab);
+    var ds=document.createElement('span');ds.className='miDesc';ds.textContent=it.desc;b.appendChild(ds);
+    if(it.cls)b.className=it.cls;
+    b.onclick=function(){menu.classList.remove('open');it.fn();};
+    menu.appendChild(b);});
   document.getElementById('menuBtn').onclick=function(e){
-    e.stopPropagation();toggleMenu(menu);};
+    e.stopPropagation();
+    /* 貼齊工具列下方、右邊對齊畫面，不溢出手機寬度 */
+    menu.style.top=(document.getElementById('topbar').getBoundingClientRect().bottom+6)+'px';
+    menu.classList.toggle('open');};
   document.addEventListener('pointerdown',function(e){
-    if(!e.target.closest('.menuWrap'))closeMenus();});
+    if(!e.target.closest('.menuWrap'))menu.classList.remove('open');});
   function pickFile(accept){
     var inp=document.getElementById('fileInput');
     inp.accept=accept;inp.value='';inp.click();}
   document.getElementById('fileInput').addEventListener('change',function(){
     var file=this.files[0];if(!file)return;
-    importJSONFile(file);});
+    importBackupFile(file);});
 })();
 
 /* ============ 啟動：還原自己瀏覽器保存的資料 ============ */
@@ -3608,8 +3853,7 @@ function clearLocalData(){
 /* 測試／除錯用 */
 window.__FT={state:function(){return S;},view:function(){return view;},
   load:function(data){var st=normalizeState(data);if(st){S=st;save();render();fitView();}return !!st;},
-  layout:function(){return layoutCache;},
-  encodeUpload:function(){return gzipBase64Url(JSON.stringify(S,null,2));}};
+  layout:function(){return layoutCache;}};
 </script>
 </body>
 </html>
