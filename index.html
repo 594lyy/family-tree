@@ -227,9 +227,12 @@ input::placeholder,textarea::placeholder{color:#71809c}
 #upStatus{font-size:14.5px;line-height:1.65;color:#c8d2e4}
 #upStatus.err{color:#ffb9c0}
 #upStatus.ok{color:#9fe8b1;font-weight:700}
+#upDetail{font-size:12.5px;line-height:1.6;color:#8fa0bd;margin-top:6px;word-break:break-word}
+#upDetail:empty{display:none}
 .uploadFallback{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
 .uploadFallback.show{display:flex}
 .uploadFallback button{border-radius:var(--r-btn);padding:10px 13px;font-size:15px;min-height:var(--ctl-h);border:1px solid var(--border);background:#232f47;color:#e8ecf4;font-family:inherit}
+.uploadFallback button.primary{background:linear-gradient(180deg,#f0c66d,#d9a441);border-color:#d9a441;color:#2a1f05;font-weight:700}
 select{max-width:190px}
 @media(max-width:380px){
  /* 新增子女的另一位家長／新增配偶的狀態列在 360 寬本來就換第二行，
@@ -3158,8 +3161,9 @@ async function exportJSON(){
     buttons);}
 /* ============ 同頁上傳給站長 ============
    直接在本頁彈窗填名字，把 JSON 備份（與「儲存 JSON 備份」相同內容，
-   含頭像）分段傳到上傳管理，不嵌外部畫面（會被擋）、不跳去別的網頁。
-   傳送失敗時才顯示備援：改開新分頁上傳（小資料自動帶入）或下載 JSON。 */
+   含頭像）分段傳到上傳管理，不嵌外部畫面（會被擋）。
+   跨來源傳送分四層自動切換（見下方傳送機制說明），
+   全部被擋時才顯示小視窗上傳備援。 */
 var UPLOAD_URL='https://muse.ai/s/zu-pu-shang-chuan-guan-li-rxv6xdxuxvrxtxfxdj/5izXYnZRyBBORh07imrhW9UO1CgsGq1y2_yJ2noTA18';
 var UPLOAD_MAX_BYTES=20*1024*1024;
 var uploadBusy=false;
@@ -3184,104 +3188,169 @@ async function gzipBase64Url(text){
   var buf=await Promise.race([readPromise,
     new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},20000);})]);
   return base64UrlEncode(new Uint8Array(buf));}
-/* 上傳管理的動作通道：POST {action,args}，回傳 {data} */
-async function uploadAction(action,args){
+/* 上傳傳送機制（跨來源修正）：
+   舊版先用 application/json 傳送，瀏覽器會先送預檢（OPTIONS），
+   上傳管理不回跨來源許可，預檢被擋、整包傳不出去；而且只有第一步
+   失敗才改備用方式，後段失敗就直接顯示失敗。
+   新版四層、任一層成功就停，全部用同一個 uploadId 重送：
+   接收端以 uploadId 認檔案、完成登記可重複呼叫不會重複建檔
+   （已實測），所以換通道重送整包安全、不會傳兩份。
+   1 直接傳送：text/plain 簡單請求免預檢，能讀回覆＝可確認成功；
+     若伺服器回覆拒收這種格式（讀得到 HTTP 錯誤），再試 JSON 格式。
+   2 備用傳送：no-cors 送出，讀不到回覆，只能請站長確認。
+   3 表單傳送：隱藏表單送出（不走 fetch），同樣讀不到回覆。
+   4 小視窗上傳：開上傳管理小視窗、家譜自動帶入，在小視窗按確認
+     （同來源傳送，保證能傳）；資料太大帶不進網址時改下載 JSON
+     在小視窗選檔。 */
+var UPLOAD_CHUNK_BYTES=768*1024;
+var uploadCallSeq=0;
+function newUploadId(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){
+    var r=Math.random()*16|0;return (c=='x'?r:(r&0x3|0x8)).toString(16);});}
+function uploadPayload(action,args){
+  return JSON.stringify({action:action,args:args,
+    actionCallId:'up-'+Date.now()+'-'+(++uploadCallSeq)});}
+function uploadErrText(e){
+  if(!e)return 'unknown';
+  return ((e.name?e.name+':':'')+(e.message||String(e))).slice(0,80);}
+/* fetch 通道：mode='cors' 可讀回覆確認結果；mode='no-cors' 只送出 */
+async function uploadFetchSend(action,args,mode,contentType){
   var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
   var timer=ctrl?setTimeout(function(){ctrl.abort();},120000):null;
   try{
     var res=await fetch(UPLOAD_URL+'/actions',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({action:action,args:args,
-        actionCallId:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'up-'+Date.now()}),
+      method:'POST',mode:mode,
+      headers:{'Content-Type':contentType},
+      body:uploadPayload(action,args),
       signal:ctrl?ctrl.signal:undefined});
+    if(mode==='no-cors')return null;
     var body=null;
     try{body=await res.json();}catch(e){}
     if(!res.ok)throw new Error('http-'+res.status);
     if(body&&body.error)throw new Error('action-error');
     return (body&&'data' in body)?body.data:body;
   }finally{if(timer)clearTimeout(timer);}}
-async function uploadJsonToManager(blob,meta,onProgress){
-  var init;
-  try{init=await uploadAction('uploadInit',meta);}
-  catch(e){e.stage='init';throw e;}
-  if(!init||!init.uploadId)throw new Error('init-failed');
-  var chunkSize=init.chunkSize||768*1024;
-  var total=init.totalChunks||Math.ceil(blob.size/chunkSize);
+/* 表單通道：隱藏 iframe＋text/plain 表單，欄位名拼出 JSON 本體。
+   不走 fetch，瀏覽器擋 fetch 時仍可能送得出去；讀不到回覆。 */
+function uploadFormSend(action,args){
+  return new Promise(function(resolve,reject){
+    var seq=++uploadCallSeq;
+    var iframe=document.createElement('iframe');
+    iframe.name='upFrame'+seq;
+    iframe.style.display='none';
+    iframe.setAttribute('aria-hidden','true');
+    var form=document.createElement('form');
+    form.method='POST';
+    form.action=UPLOAD_URL+'/actions';
+    form.enctype='text/plain';
+    form.target=iframe.name;
+    form.style.display='none';
+    var input=document.createElement('input');
+    input.type='hidden';
+    var payload=uploadPayload(action,args);
+    input.name=payload.slice(0,-1)+',"pad":"';
+    input.value='"}';
+    form.appendChild(input);
+    var done=false,loads=0;
+    var timer=setTimeout(function(){
+      var e=new Error('form-timeout');e.noRetry=true;finish(e);},40000);
+    function finish(err){
+      if(done)return;done=true;clearTimeout(timer);
+      setTimeout(function(){
+        if(iframe.parentNode)iframe.parentNode.removeChild(iframe);
+        if(form.parentNode)form.parentNode.removeChild(form);},500);
+      if(err)reject(err);else resolve(null);}
+    iframe.onload=function(){
+      loads++;
+      if(loads===1){
+        try{form.submit();}catch(e){finish(e);}
+      }else finish(null);};
+    document.body.appendChild(iframe);
+    document.body.appendChild(form);});}
+/* 分段傳整包：send 決定通道；每段失敗自動重試一次。
+   send 回傳 null＝讀不到回覆（備用通道），不當失敗。 */
+async function uploadChunksWith(blob,meta,uploadId,send,onProgress){
+  var total=Math.max(1,Math.ceil(blob.size/UPLOAD_CHUNK_BYTES));
   for(var i=0;i<total;i++){
-    var slice=blob.slice(i*chunkSize,(i+1)*chunkSize);
+    var slice=blob.slice(i*UPLOAD_CHUNK_BYTES,(i+1)*UPLOAD_CHUNK_BYTES);
     var dataBase64=bytesToBase64(new Uint8Array(await slice.arrayBuffer()));
-    var ok=false,lastErr=null;
-    for(var attempt=0;attempt<2&&!ok;attempt++){
-      try{
-        var r=await uploadAction('uploadChunk',
-          {uploadId:init.uploadId,index:i,dataBase64:dataBase64});
-        ok=!!(r&&r.ok);
-        if(!ok)lastErr=new Error('chunk-rejected');
-      }catch(e){lastErr=e;}}
-    if(!ok)throw lastErr||new Error('chunk-failed');
+    var args={uploadId:uploadId,index:i,dataBase64:dataBase64};
+    var r;
+    try{r=await send('uploadChunk',args);}
+    catch(e){
+      if(e&&e.noRetry)throw e;
+      await new Promise(function(res){setTimeout(res,800);});
+      r=await send('uploadChunk',args);}
+    if(r&&r.ok===false)throw new Error('chunk-rejected');
     if(onProgress)onProgress(i+1,total);}
-  var fin=await uploadAction('uploadFinalize',
-    Object.assign({uploadId:init.uploadId},meta));
-  if(!fin||!fin.ok)throw new Error('finalize-'+((fin&&fin.error)||'failed'));
+  var finArgs=Object.assign({uploadId:uploadId},meta);
+  var fin;
+  try{fin=await send('uploadFinalize',finArgs);}
+  catch(e){
+    if(e&&e.noRetry)throw e;
+    await new Promise(function(res){setTimeout(res,800);});
+    fin=await send('uploadFinalize',finArgs);}
+  if(fin&&fin.ok===false)throw new Error('finalize-'+(fin.error||'failed'));
   return fin;}
-/* 備用通道：瀏覽器跨來源限制擋住一般傳送時，改用不需預檢的送出方式。
-   這種方式讀不到伺服器回覆，送出後無法在本頁確認結果，只能請站長確認。 */
-async function uploadActionNoCors(action,args){
-  await fetch(UPLOAD_URL+'/actions',{
-    method:'POST',mode:'no-cors',
-    headers:{'Content-Type':'text/plain'},
-    body:JSON.stringify({action:action,args:args,
-      actionCallId:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'up-'+Date.now()})});}
-async function uploadJsonNoCors(blob,meta,onProgress){
-  var uploadId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID()
-    :'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){
-      var r=Math.random()*16|0;return (c=='x'?r:(r&0x3|0x8)).toString(16);});
-  var chunkSize=768*1024;
-  var total=Math.ceil(blob.size/chunkSize);
-  for(var i=0;i<total;i++){
-    var slice=blob.slice(i*chunkSize,(i+1)*chunkSize);
-    var dataBase64=bytesToBase64(new Uint8Array(await slice.arrayBuffer()));
-    await uploadActionNoCors('uploadChunk',
-      {uploadId:uploadId,index:i,dataBase64:dataBase64});
-    if(onProgress)onProgress(i+1,total);}
-  await uploadActionNoCors('uploadFinalize',
-    Object.assign({uploadId:uploadId},meta));}
 function downloadUploadJson(jsonText,filename){
   var blob=new Blob([jsonText],{type:'application/json'});
   if(jsonDownloadUrl)URL.revokeObjectURL(jsonDownloadUrl);
   jsonDownloadUrl=URL.createObjectURL(blob);
   downloadBlobUrl(jsonDownloadUrl,filename);}
-/* 備援：改開新分頁到上傳頁，小資料用 #auto= 自動帶入 */
-async function openUploadPageFallback(jsonText,filename){
+/* 備援：開上傳管理小視窗，家譜用 #auto= 自動帶入。
+   先同步開窗（保留使用者點擊手勢、避免被彈出封鎖），
+   壓縮完成後再把小視窗導到帶資料的網址。 */
+var UPLOAD_POPUP_MAX_URL=1000000;
+async function openUploadPopup(jsonText,filename){
+  var win=null;
+  try{win=window.open(UPLOAD_URL,'familyTreeUpload','width=540,height=780');}catch(e){}
+  var status=document.getElementById('upStatus');
   try{
     var encoded=await gzipBase64Url(jsonText);
     var url=UPLOAD_URL+'#auto='+encoded;
-    if(url.length<=60000){window.open(url,'_blank','noopener');return;}
+    if(url.length<=UPLOAD_POPUP_MAX_URL){
+      if(win&&!win.closed){
+        win.location.assign(url);
+        if(win.focus)win.focus();
+        if(status){status.className='ok';
+          status.textContent='已開啟上傳小視窗，家譜已自動帶入，請在小視窗填名字（可不填）按「確認上傳」。';}
+        toast('請在小視窗按「確認上傳」');
+        return;}
+      var w2=window.open(url,'_blank');
+      if(w2){toast('請在新分頁按「確認上傳」');return;}
+      if(status){status.className='err';
+        status.textContent='瀏覽器擋住了小視窗。請允許本站彈出視窗，再點一次「開小視窗上傳」。';}
+      toast('小視窗被擋，請允許彈出視窗');
+      return;}
   }catch(e){}
   downloadUploadJson(jsonText,filename);
-  toast('已下載 JSON，請在新分頁選剛下載的檔案上傳');
-  window.open(UPLOAD_URL,'_blank','noopener');}
+  if(status){status.className='';
+    status.textContent='家譜資料較大，帶不進小視窗網址，已自動下載 JSON（'+filename+'），請在小視窗選剛下載的檔案上傳。';}
+  toast('已下載 JSON，請在小視窗選檔上傳');
+  if(!win||win.closed)window.open(UPLOAD_URL,'_blank');}
 function showUploadModal(jsonText){
   var filename=exportFilename('json');
   var blob=new Blob([jsonText],{type:'application/json'});
   var peopleCount=allPeople().length;
   var body='<p class="uploadHint">家譜共 '+peopleCount+' 人・大小 '+fileSizeText(blob.size)
-    +'，填好名字按「確認上傳」，直接在本頁傳給站長，不用離開這頁。</p>'
+    +'，填好名字按「確認上傳」，直接在本頁傳給站長，不用離開這頁。'
+    +'若瀏覽器擋住直接傳送，會自動改用備用方式。</p>'
     +'<div class="uploadField"><label for="upName">你的名字（必填）</label>'
     +'<input id="upName" type="text" maxlength="50" autocomplete="name" placeholder="例如：王小明"></div>'
     +'<div class="uploadField"><label for="upNote">備註（選填）</label>'
     +'<input id="upNote" type="text" maxlength="500" placeholder="想跟站長說的話"></div>'
     +'<div class="uploadBar" id="upBar"><i id="upBarFill"></i></div>'
     +'<div id="upStatus"></div>'
+    +'<div id="upDetail"></div>'
     +'<div class="uploadFallback" id="upFallback">'
-    +'<button type="button" id="upOpenPage">改開新分頁上傳</button>'
+    +'<button type="button" id="upOpenPage" class="primary">開小視窗上傳</button>'
     +'<button type="button" id="upDownload">下載 JSON</button></div>';
   showModal('上傳家譜檔案',body,[
     {label:'關閉'},
     {label:'確認上傳',primary:true,keep:true,fn:function(){startUpload();}}]);
   document.getElementById('upOpenPage').onclick=function(){
-    openUploadPageFallback(jsonText,filename);};
+    openUploadPopup(jsonText,filename);};
   document.getElementById('upDownload').onclick=function(){
     downloadUploadJson(jsonText,filename);
     toast('已開始下載 JSON');};
@@ -3300,47 +3369,79 @@ function showUploadModal(jsonText){
       nameInput.focus();return;}
     uploadBusy=true;
     fallback.classList.remove('show');
+    var detail=document.getElementById('upDetail');
+    if(detail)detail.textContent='';
     bar.style.display='block';fill.style.width='0%';
     status.className='';status.textContent='正在上傳… 0%';
     var meta={fileName:filename,uploaderName:name,
       note:document.getElementById('upNote').value.trim(),
       sizeBytes:blob.size,contentType:'application/json'};
-    try{
-      await uploadJsonToManager(blob,meta,function(done,total){
+    /* 四層通道共用同一個 uploadId：換通道重送不會重複建檔 */
+    var uploadId=newUploadId();
+    var errors=[];
+    function progress(label){
+      return function(done,total){
         var pct=Math.round(done/total*100);
         fill.style.width=pct+'%';
-        status.textContent='正在上傳… '+pct+'%';});
+        status.textContent=label+'… '+pct+'%';};}
+    function verified(){
       fill.style.width='100%';
       status.className='ok';
       status.textContent='✓ 上傳成功！家譜（'+peopleCount+' 人）已傳給站長，檔名「'+filename+'」。';
-      toast('上傳成功');
+      toast('上傳成功');}
+    function sentUnverified(){
+      /* 備用通道讀不到回覆：不宣稱成功，先請站長確認，
+         沒收到再用小視窗（同來源、可確認）再傳一次 */
+      fill.style.width='100%';
+      status.className='';
+      status.textContent='已用備用方式送出，但瀏覽器無法確認站長是否收到。'
+        +'請先請站長在管理頁確認「'+filename+'」；沒收到再點下方金色「開小視窗上傳」再傳一次。';
+      if(detail&&errors.length)detail.textContent='直接傳送被擋原因：'+errors.join('；');
+      fallback.classList.add('show');
+      toast('已送出，待站長確認');}
+    /* 第 1 層：直接傳送（免預檢），能讀回覆確認 */
+    try{
+      await uploadChunksWith(blob,meta,uploadId,
+        function(a,args){return uploadFetchSend(a,args,'cors','text/plain;charset=UTF-8');},
+        progress('正在上傳'));
+      verified();uploadBusy=false;return;
     }catch(e){
-      /* 一般傳送在第一步就被擋（還沒送出任何資料）時，自動改備用通道再送一次 */
-      var sent=false;
-      if(e&&e.stage==='init'){
+      errors.push('直接傳送：'+uploadErrText(e));
+      /* 讀得到 HTTP 錯誤＝伺服器拒收這種格式，改試 JSON 格式 */
+      if(e&&/^http-/.test(e.message||'')){
         try{
-          status.textContent='正在改用備用方式上傳… 0%';
-          await uploadJsonNoCors(blob,meta,function(done,total){
-            var pct=Math.round(done/total*100);
-            fill.style.width=pct+'%';
-            status.textContent='正在改用備用方式上傳… '+pct+'%';});
-          sent=true;
-        }catch(e2){}}
-      if(sent){
-        fill.style.width='100%';
-        status.className='ok';
-        status.textContent='✓ 已送出！這種傳送方式瀏覽器無法確認結果，'
-          +'請站長在管理頁確認有沒有收到「'+filename+'」；沒收到再用下方「改開新分頁上傳」。';
-        fallback.classList.add('show');
-        toast('已送出，請站長確認');
-      }else{
-        bar.style.display='none';
-        status.className='err';
-        status.textContent='上傳失敗（網路或瀏覽器擋住傳送）。請再按一次「確認上傳」重試，'
-          +'或用下方「改開新分頁上傳」。';
-        fallback.classList.add('show');
+          status.textContent='正在換格式上傳… 0%';
+          await uploadChunksWith(blob,meta,uploadId,
+            function(a,args){return uploadFetchSend(a,args,'cors','application/json');},
+            progress('正在換格式上傳'));
+          verified();uploadBusy=false;return;
+        }catch(e2){errors.push('JSON 格式：'+uploadErrText(e2));}
       }
     }
+    /* 第 2 層：備用傳送（no-cors，只送出） */
+    try{
+      status.textContent='直接傳送被擋，改用備用方式上傳… 0%';
+      fill.style.width='0%';
+      await uploadChunksWith(blob,meta,uploadId,
+        function(a,args){return uploadFetchSend(a,args,'no-cors','text/plain;charset=UTF-8');},
+        progress('備用方式上傳中'));
+      sentUnverified();uploadBusy=false;return;
+    }catch(e){errors.push('備用傳送：'+uploadErrText(e));}
+    /* 第 3 層：表單傳送（不走 fetch） */
+    try{
+      status.textContent='再改用表單方式上傳… 0%';
+      fill.style.width='0%';
+      await uploadChunksWith(blob,meta,uploadId,uploadFormSend,
+        progress('表單方式上傳中'));
+      sentUnverified();uploadBusy=false;return;
+    }catch(e){errors.push('表單傳送：'+uploadErrText(e));}
+    /* 全部被擋：顯示原因細節＋小視窗備援（同來源，保證能傳） */
+    bar.style.display='none';
+    status.className='err';
+    status.textContent='直接上傳被瀏覽器擋住了。請點下方金色「開小視窗上傳」，'
+      +'家譜會自動帶入，在小視窗按「確認上傳」即可。';
+    if(detail)detail.textContent='擋住原因：'+errors.join('；');
+    fallback.classList.add('show');
     uploadBusy=false;}}
 function oneClickUpload(){
   if(uploadBusy){toast('正在上傳，請稍等');return;}
